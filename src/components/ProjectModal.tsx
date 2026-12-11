@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ExternalLink, X } from "lucide-react";
+import { Check, Download, ExternalLink, X } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { GitHubIcon, ease } from "./ui";
 
@@ -115,6 +115,17 @@ export function ProjectLinks({ project, className = "" }: { project: Project; cl
           className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
         >
           <ExternalLink className="size-4" />
+        </a>
+      )}
+      {project.apk && (
+        <a
+          href={project.apk}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} Android APK download`}
+          className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
+        >
+          <Download className="size-4" />
         </a>
       )}
       {project.repo && (

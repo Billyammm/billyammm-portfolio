@@ -162,6 +162,8 @@ export type Project = {
   /** A built-in mockup, or a screenshot path in /public/projects. */
   preview: `/projects/${string}`;
   live?: string;
+  /** Direct link to an Android APK download. */
+  apk?: string;
   repo?: string;
 };
 
@@ -184,25 +186,8 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "RBAC"],
     preview: "/projects/closetx.png",
     live: "https://closetxapp.vercel.app",
+    apk: "https://github.com/Billyammm/ClosetX/releases/download/v1.1.8/ClosetX-v1.1.8.apk",
     repo: "https://github.com/Billyammm/ClosetX",
-  },
-  {
-    slug: "closetx-apk",
-    title: "ClosetX Android APK",
-    kind: "Capstone · Android Release",
-    filters: ["Mobile"],
-    summary: "Release build of the ClosetX app for Android, with the web app available for iOS and other platforms.",
-    description:
-      "The Android release build of the ClosetX marketplace, published on GitHub Releases. Download the APK to install it directly on an Android device. iOS and other platforms can use the web app instead.",
-    highlights: [
-      "Release APK, v1.1.8",
-      "Same Supabase backend as the web app",
-      "Web app for iOS and other platforms",
-    ],
-    stack: ["Flutter", "Dart", "Supabase"],
-    preview: "/projects/closetx.png",
-    live: "https://github.com/Billyammm/ClosetX/releases/download/v1.1.8/ClosetX-v1.1.8.apk",
-    repo: "https://github.com/Billyammm/ClosetX/releases/tag/v1.1.8",
   },
   {
     slug: "jcchua",
