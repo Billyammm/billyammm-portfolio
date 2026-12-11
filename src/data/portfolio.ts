@@ -40,7 +40,7 @@ export const identity = {
   // Drop your CV at /public/cv.pdf.
   cvUrl: "/cv.pdf",
   // Set to "/avatar.png" once the image is in /public to replace the illustration.
-  avatar: null as string | null,
+  avatar: "/avatar.png" as string | null,
 };
 
 export const heroRoles = [

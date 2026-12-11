@@ -161,7 +161,11 @@ export default function Hero() {
         <div className="liquid-glass p-2">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink">
             {identity.avatar ? (
-              <Image src={identity.avatar} alt={`Portrait of ${identity.fullName}`} fill priority sizes="420px" className="object-cover" />
+              <>
+                {/* object-top: the 2:3 photo is cropped to 4:5 from the bottom so the hair is never cut */}
+                <Image src={identity.avatar} alt={`Portrait of ${identity.fullName}`} fill priority sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink/70 to-transparent" />
+              </>
             ) : (
               <AvatarArt />
             )}
