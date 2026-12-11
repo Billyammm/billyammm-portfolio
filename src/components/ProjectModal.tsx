@@ -95,76 +95,12 @@ export function ProjectPreview({ kind }: { kind: Project["preview"] }) {
   const frame =
     "relative grid h-full place-items-center overflow-hidden rounded-[20px] bg-[radial-gradient(120%_90%_at_50%_0%,var(--glow),transparent_70%)] bg-ink";
 
-  if (kind.startsWith("/"))
-    return (
-      <div className={frame} aria-hidden="true">
-        <Image src={kind} alt="" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover object-top" />
-      </div>
-    );
-
-  if (kind === "closetx")
-    return (
-      <div className={frame} aria-hidden="true">
-        <div className="relative h-36 w-20 rounded-[16px] border border-white/15 bg-[#0d0f14] p-1.5 shadow-2xl">
-          <div className="mx-auto mb-1.5 h-1 w-6 rounded-full bg-white/15" />
-          <div className="grid grid-cols-2 gap-1">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className={`h-11 rounded-md ${i === 1 ? "bg-accent/70" : "bg-white/10"}`} />
-            ))}
-          </div>
-          <div className="mt-1.5 h-2 w-10 rounded bg-white/10" />
-        </div>
-        <div className="absolute right-[14%] top-[22%] rounded-xl rounded-bl-sm border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] backdrop-blur">
-          new drop 🔥 <span className="text-accent">✓✓</span>
-        </div>
-        <div className="absolute bottom-[20%] left-[12%] rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-semibold text-ink">
-          DESIGNER
-        </div>
-      </div>
-    );
-
-  if (kind === "portfolio")
-    return (
-      <div className={frame} aria-hidden="true">
-        <div className="w-[72%] overflow-hidden rounded-xl border border-white/15 bg-[#0d0f14]/90 shadow-2xl">
-          <div className="flex gap-1 border-b border-white/10 px-2.5 py-2">
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="size-1.5 rounded-full bg-white/25" />
-            ))}
-          </div>
-          <div className="space-y-2 p-3">
-            <div className="h-1.5 w-8 rounded bg-accent" />
-            <div className="font-display text-lg font-bold leading-none">Billyammm.</div>
-            <div className="h-1.5 w-24 rounded bg-white/15" />
-            <div className="flex gap-1.5 pt-1">
-              <span className="h-4 w-12 rounded-full bg-accent" />
-              <span className="h-4 w-12 rounded-full border border-white/20 bg-white/5" />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-
   return (
     <div className={frame} aria-hidden="true">
-      <div className="w-[76%] rounded-xl border border-white/15 bg-[#0d0f14]/90 p-3 shadow-2xl">
-        <div className="flex items-center justify-between font-mono text-[10px] text-white/50">
-          <span>SQUAD K/D</span>
-          <span className="tabular-nums text-accent">1.84 ▲</span>
-        </div>
-        <div className="mt-3 flex h-14 items-end gap-1.5">
-          {[40, 65, 50, 85, 70, 95, 60].map((h, i) => (
-            <span key={i} style={{ height: `${h}%` }} className={`flex-1 rounded-t ${i === 5 ? "bg-accent" : "bg-white/15"}`} />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between font-mono text-[9px] tabular-nums text-white/40">
-          <span>W 12</span>
-          <span>L 4</span>
-          <span className="text-emerald-400">● LIVE</span>
-        </div>
-      </div>
+      <Image src={kind} alt="" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover object-top" />
     </div>
   );
+
 }
 
 export function ProjectLinks({ project, className = "" }: { project: Project; className?: string }) {

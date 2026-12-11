@@ -160,7 +160,7 @@ export type Project = {
   highlights: string[];
   stack: string[];
   /** A built-in mockup, or a screenshot path in /public/projects. */
-  preview: "closetx" | "portfolio" | "fwydstats" | `/projects/${string}`;
+  preview: `/projects/${string}`;
   live?: string;
   repo?: string;
 };
@@ -182,28 +182,27 @@ export const projects: Project[] = [
       "Row-level security policies on every table",
     ],
     stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "RBAC"],
-    preview: "closetx",
+    preview: "/projects/closetx.png",
     live: "https://closetxapp.vercel.app",
     repo: "https://github.com/Billyammm/ClosetX",
   },
   {
-    slug: "closetx-admin",
-    title: "ClosetX Admin Dashboard",
-    kind: "Capstone · Web Admin Panel",
-    filters: ["Web"],
-    summary: "Secure admin dashboard for moderating designers, reviewing designs and tracking platform activity.",
+    slug: "closetx-apk",
+    title: "ClosetX Android APK",
+    kind: "Capstone · Android Release",
+    filters: ["Mobile"],
+    summary: "Release build of the ClosetX app for Android, with the web app available for iOS and other platforms.",
     description:
-      "The web control centre behind the ClosetX app, built as part of my capstone. Administrators sign in through Supabase Auth to review designer applications, approve or decline submitted designs, read design feedback and follow platform activity on live charts, all against the same database the mobile app uses.",
+      "The Android release build of the ClosetX marketplace, published on GitHub Releases. Download the APK to install it directly on an Android device. iOS and other platforms can use the web app instead.",
     highlights: [
-      "Designer application review queue with accept / decline",
-      "Design asset approval with filters by status and designer",
-      "Design reviews, feedback and shopper saves overview",
-      "Analytics charts and light / dark theme",
+      "Release APK, v1.1.8",
+      "Same Supabase backend as the web app",
+      "Web app for iOS and other platforms",
     ],
-    stack: ["JavaScript", "Tailwind CSS", "Supabase", "Chart.js"],
-    preview: "/projects/closetx-admin.webp",
-    live: "https://closetx-admin-alpha.vercel.app",
-    repo: "https://github.com/Billyammm/ClosetX/tree/main/admin-dashboard",
+    stack: ["Flutter", "Dart", "Supabase"],
+    preview: "/projects/closetx.png",
+    live: "https://github.com/Billyammm/ClosetX/releases/download/v1.1.8/ClosetX-v1.1.8.apk",
+    repo: "https://github.com/Billyammm/ClosetX/releases/tag/v1.1.8",
   },
   {
     slug: "jcchua",
@@ -240,43 +239,6 @@ export const projects: Project[] = [
     stack: ["HTML", "Tailwind CSS", "JavaScript"],
     preview: "/projects/buceo-anilao.webp",
     live: "https://buceo-anilao-resort.vercel.app",
-  },
-  {
-    slug: "portfolio",
-    title: "Personal Portfolio Website",
-    kind: "Web",
-    filters: ["Web"],
-    summary:
-      "A responsive, SEO-ready portfolio with a runtime theme switcher and smooth, accessible animation.",
-    description:
-      "Designed and developed from scratch as a single-page application. It runs on a reusable design system built with CSS custom properties, a theme engine that switches the full colour palette at runtime, and scroll-based animation that respects reduced-motion settings, all served as a fast static build.",
-    highlights: [
-      "Reusable design tokens and component system",
-      "Runtime theming with CSS custom properties",
-      "Accessible animation with reduced-motion support",
-      "Static rendering with sitemap and Open Graph metadata",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    preview: "portfolio",
-    live: "https://billyammm-portfolio.vercel.app",
-    repo: "https://github.com/Billyammm/billyammm-portfolio",
-  },
-  {
-    slug: "fwydstats",
-    title: "FwydStats Squad Hub",
-    kind: "Web & App Concept",
-    filters: ["Web", "Mobile"],
-    summary: "Team performance dashboard for tracking matches, loadouts and player statistics in real time.",
-    description:
-      "A dashboard for competitive teams to log matches, manage shared loadouts and review player statistics. Supabase realtime keeps every teammate's view in sync the moment new results are recorded.",
-    highlights: [
-      "Shared team loadout library",
-      "Match logging with per-player statistics",
-      "Realtime scoreboard synced across all users",
-      "Responsive layout for desktop and mobile",
-    ],
-    stack: ["Next.js", "Supabase", "Realtime"],
-    preview: "fwydstats",
   },
 ];
 
