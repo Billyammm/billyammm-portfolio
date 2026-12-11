@@ -132,7 +132,7 @@ export default function Navbar() {
           <span className="hidden font-display text-[15px] font-bold tracking-tight sm:block">Billyammm</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
@@ -165,7 +165,7 @@ export default function Navbar() {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 md:hidden"
+            className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 lg:hidden"
           >
             <Menu className="size-5" />
           </button>
@@ -178,7 +178,7 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[60] flex flex-col bg-ink/95 px-6 pb-10 pt-6 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-ink/95 px-6 pb-10 pt-6 backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
@@ -206,7 +206,7 @@ export default function Navbar() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 py-2 font-display text-5xl font-bold tracking-tight text-white/90 hover:text-accent"
+                    className="flex items-baseline gap-4 py-2 font-display text-4xl font-bold tracking-tight text-white/90 hover:text-accent sm:text-5xl"
                   >
                     <span className="font-mono text-xs text-accent">0{i + 1}</span>
                     {l.label}

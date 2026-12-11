@@ -3,6 +3,7 @@ import {
   Atom,
   Bot,
   Braces,
+  Bug,
   Crosshair,
   Database,
   FileCode2,
@@ -14,6 +15,7 @@ import {
   Palette,
   PenTool,
   Plug,
+  Presentation,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -28,6 +30,7 @@ import {
 export const identity = {
   name: "Billyammm",
   fullName: "Billy Joe V. Almiro",
+  credly: "https://www.credly.com/users/billy-joe-almiro",
   igns: ["fwydrice", "billyummy"],
   github: "https://github.com/Billyammm",
   repo: "https://github.com/Billyammm/billyammm-portfolio",
@@ -219,10 +222,185 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Credentials, ranked: tiers render top to bottom in this order.
+ * `date` is shown as written. `verify` is the badge's Credly page (credly.com/badges/<id>),
+ * `certificate` a PDF in /public/certificates. `skills` are the skills Credly lists for the badge,
+ * minus generic brand tags. `image` is a badge in /public/badges; without one `icon` is shown.
+ */
+export type Credential = {
+  name: string;
+  issuer: string;
+  date: string;
+  image?: string;
+  icon?: LucideIcon;
+  level?: string;
+  verify?: string;
+  certificate?: string;
+  skills?: string[];
+};
+
+const credlyBadge = (id: string) => `https://www.credly.com/badges/${id}`;
+
+export type CredentialTier = {
+  title: string;
+  caption: string;
+  layout: "feature" | "card" | "tile" | "row";
+  items: Credential[];
+};
+
+export const credentialTiers: CredentialTier[] = [
+  {
+    title: "Professional Certifications",
+    caption: "Industry certification exams",
+    layout: "feature",
+    items: [
+      {
+        name: "AWS Certified AI Practitioner",
+        issuer: "Amazon Web Services",
+        date: "Issued May 2026 · Valid until May 2029",
+        level: "Foundational",
+        image: "/badges/aws-certified-ai-practitioner.png",
+        verify: credlyBadge("789fa520-38c2-4be0-9073-07b62b596a3c"),
+        skills: ["Artificial Intelligence (AI)", "Machine Learning (ML)", "Generative AI", "Foundation Models", "AI and ML on AWS"],
+      },
+      {
+        name: "AWS Certified Cloud Practitioner",
+        issuer: "Amazon Web Services",
+        date: "Issued Dec 2025 · Valid until Dec 2028",
+        level: "Foundational",
+        image: "/badges/aws-certified-cloud-practitioner.png",
+        verify: credlyBadge("105e2e1d-db89-4a5c-bac4-b0c45df2858e"),
+        skills: ["Cloud Computing", "Cloud Platform", "Cloud Services"],
+      },
+    ],
+  },
+  {
+    title: "Course Certificates",
+    caption: "Completed courses with a verified badge and certificate",
+    layout: "card",
+    items: [
+      {
+        name: "Cyber Threat Management",
+        issuer: "Cisco Networking Academy",
+        date: "Completed Jul 2025",
+        image: "/badges/cisco-cyber-threat-management.png",
+        verify: credlyBadge("315c9ed4-dc7d-4289-9f2c-e00f719608bd"),
+        certificate: "/certificates/cisco-cyber-threat-management.pdf",
+        skills: [
+          "Incident Response",
+          "Penetration Testing",
+          "Risk Assessment",
+          "Risk Management",
+          "Security Assessments",
+          "Security Controls",
+          "Threat Intelligence Services",
+          "Governance",
+          "Disaster Recovery",
+          "Network And Server Profiling",
+          "Secure Device Management",
+          "Common Vulnerability Scoring System (CVSS)",
+          "Evidence Handling And Attack Attribution",
+          "The Cyber Kill Chain",
+          "The Diamond Model Of Intrusion Analysis",
+        ],
+      },
+      {
+        name: "Linux Unhatched",
+        issuer: "Cisco Networking Academy · University of Batangas",
+        date: "Completed Jul 2025",
+        image: "/badges/cisco-linux-unhatched.png",
+        verify: credlyBadge("b5e3367d-1b4c-457e-837d-6b6c322ef93d"),
+        certificate: "/certificates/cisco-linux-unhatched.pdf",
+        skills: [
+          "Command Line Syntax",
+          "Files",
+          "Directories",
+          "Permissions",
+          "Processes",
+          "Absolute Paths",
+          "Relative Paths",
+          "Basic Regular Expressions",
+          "Common Text Editors",
+          "Root Users",
+          "System Users",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Badges & Achievements",
+    caption: "Hands-on training programs and course modules",
+    layout: "tile",
+    items: [
+      {
+        name: "AWS Cloud Quest: Generative AI Practitioner",
+        issuer: "AWS Training & Certification",
+        date: "Apr 2026",
+        image: "/badges/aws-cloud-quest-generative-ai-practitioner.png",
+        verify: credlyBadge("24c0477d-495a-4ab6-94b5-893069f7b79a"),
+        skills: ["Generative AI", "Prompt Engineering", "Machine Learning (ML)", "AI"],
+      },
+      {
+        name: "AWS Cloud Quest: Cloud Practitioner",
+        issuer: "AWS Training & Certification",
+        date: "Oct 2025",
+        image: "/badges/aws-cloud-quest-cloud-practitioner.png",
+        verify: credlyBadge("dca54c9d-a623-4fd3-ad48-685a07db70e0"),
+        skills: ["AWS Cloud Computing", "AWS Cloud Foundations", "Cloud Platform"],
+      },
+      {
+        name: "AWS Academy Graduate: Cloud Architecting",
+        issuer: "AWS Training & Certification",
+        date: "Sep 2025",
+        image: "/badges/aws-academy-cloud-architecting.png",
+        verify: credlyBadge("30dc6e9c-3357-4cf2-8934-6de0833b0c05"),
+        skills: ["Architecting Solutions On AWS", "Building Infrastructure On AWS", "AWS Cloud Best Practices"],
+      },
+      {
+        name: "Vulnerability Assessment and Risk Management",
+        issuer: "Cisco Networking Academy",
+        date: "Jul 2025",
+        icon: Bug,
+      },
+      {
+        name: "AWS Academy Graduate: Cloud Foundations",
+        issuer: "AWS Training & Certification",
+        date: "May 2025",
+        image: "/badges/aws-academy-cloud-foundations.png",
+        verify: credlyBadge("000ad4e9-78ad-4860-b51d-1f6dd8b92c38"),
+        skills: ["AWS Architecture", "AWS Core Services", "AWS Pricing", "AWS Support"],
+      },
+    ],
+  },
+  {
+    title: "Seminars & Professional Development",
+    caption: "University of Batangas Career Fair 2026",
+    layout: "row",
+    items: [
+      {
+        name: "From Campus to Company: Real-World Preparation for Your First Job",
+        issuer: "Industry & alumni dialogue · University of Batangas",
+        date: "Jun 2026",
+        icon: Presentation,
+        certificate: "/certificates/ub-campus-to-company.pdf",
+      },
+      {
+        name: "Winning Your First Job: Personal Branding through Resumes, Interviews, and Professional Etiquette",
+        issuer: "Seminar · University of Batangas",
+        date: "Jun 2026",
+        icon: Presentation,
+        certificate: "/certificates/ub-winning-your-first-job.pdf",
+      },
+    ],
+  },
+];
+
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Skills", href: "#skills" },
 ];

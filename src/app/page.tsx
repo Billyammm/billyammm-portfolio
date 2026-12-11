@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import { BuildBanner, PerformanceBanner } from "@/components/KineticBanners";
 import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
+import Certifications from "@/components/Certifications";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import Skills from "@/components/Skills";
@@ -23,6 +24,7 @@ export default function Home() {
         <BuildBanner />
         <Services />
         <Projects />
+        <Certifications />
         <PerformanceBanner />
         <Skills />
         <Contact />
