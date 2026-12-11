@@ -204,9 +204,10 @@ export const projects: Project[] = [
       "Residents & KK directory for repeat requests",
       "Works offline with a local vault, plus a daily log and USB backup",
     ],
-    stack: ["React", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "PWA"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "PWA"],
     preview: "/projects/sk-express-desk.webp",
     live: "https://sk-express-desk.vercel.app",
+    repo: "https://github.com/Billyammm/sk-express-desk",
   },
   {
     slug: "jcchua",
