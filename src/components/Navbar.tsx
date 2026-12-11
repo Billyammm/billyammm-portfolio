@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, animate, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/portfolio";
 import { Monogram, ease } from "./ui";
@@ -55,8 +55,60 @@ function ModeSwitch() {
   );
 }
 
+const NAV_OFFSET = 96; // matches section scroll-margin-top (6rem) under the floating navbar
+
+/** Eased glide to an in-page anchor; any wheel/touch/key input hands control back to the user. */
+function glideTo(hash: string) {
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target) return false;
+  const to = hash === "#home" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET);
+  history.pushState(null, "", hash);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo({ top: to, behavior: "instant" });
+    return true;
+  }
+  const distance = Math.abs(to - window.scrollY);
+  const controls = animate(window.scrollY, to, {
+    duration: Math.min(1.4, 0.5 + distance / 3000),
+    ease: [0.65, 0, 0.35, 1],
+    onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
+  });
+  const stop = () => controls.stop();
+  const events = ["wheel", "touchstart", "keydown"] as const;
+  events.forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+  controls.then(() => events.forEach((ev) => window.removeEventListener(ev, stop)));
+  return true;
+}
+
+/** Tracks which section sits under the middle of the viewport. */
+function useActiveSection() {
+  const [active, setActive] = useState("#home");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    document.querySelectorAll("section[id]").forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+  return active;
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+
+  // One delegated handler gives every in-page link (nav, drawer, Hire Me, footer) the same glide.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      const hash = link?.getAttribute("href");
+      if (hash && hash.length > 1 && glideTo(hash)) e.preventDefault();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -85,8 +137,21 @@ export default function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-full px-4 py-2 text-sm text-white/70 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
+                aria-current={active === l.href ? "true" : undefined}
+                className={`relative isolate block rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
+                  active === l.href ? "text-white" : "text-white/60 hover:text-white"
+                }`}
               >
+                {active === l.href && (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_0_20px_-6px_var(--glow)]"
+                    transition={{ type: "spring", bounce: 0.18, duration: 0.55 }}
+                  >
+                    <span className="absolute inset-x-3 -bottom-px h-px bg-accent" />
+                  </motion.span>
+                )}
                 {l.label}
               </a>
             </li>
