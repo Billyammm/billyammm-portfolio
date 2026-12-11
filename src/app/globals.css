@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ── Accent modes: DEV (default) and GAMER HUD, toggled via <html data-mode> ── */
+:root {
+  --ink: #06070a;
+  --accent: #ff6b00;
+  --accent-2: #ff9e2c;
+  --glow: rgba(255, 107, 0, 0.35);
+}
+
+[data-mode="gamer"] {
+  --accent: #00e5ff;
+  --accent-2: #7c3aed;
+  --glow: rgba(0, 229, 255, 0.35);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-glow: var(--glow);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  color: #f4f4f5;
+  background-color: var(--ink);
+  /* vertical architectural grid */
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: clamp(80px, 12.5vw, 160px) 100%;
+  overflow-x: clip;
+}
+
+/* ambient radial glows, fixed behind content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 50vh at 85% 0%, var(--glow), transparent 70%),
+    radial-gradient(50vw 45vh at 0% 60%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(40vw 40vh at 60% 110%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+  opacity: 0.55;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .liquid-glass,
+  .liquid-glass-pill {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.4),
+      0 20px 40px rgba(0, 0, 0, 0.45);
+    transition-property: border-color, box-shadow, background-color, color, transform;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .liquid-glass {
+    border-radius: 28px;
+  }
+
+  .liquid-glass-pill {
+    border-radius: 9999px;
+  }
+
+  /* specular refraction sheen across the top edge */
+  .liquid-glass::after,
+  .liquid-glass-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, transparent 38%);
+  }
+
+  .liquid-glass:hover,
+  .liquid-glass-pill:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.32),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.4),
+      0 20px 40px rgba(0, 0, 0, 0.45),
+      0 0 32px -8px var(--glow);
+  }
+
+  /* static containers opt out of hover illumination */
+  .liquid-glass.glass-static:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.4),
+      0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 10px 30px -6px var(--glow);
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  .btn-accent:hover {
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 14px 44px -4px var(--glow);
+  }
+
+  .press:active {
+    transform: scale(0.96);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

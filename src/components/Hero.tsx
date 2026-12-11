@@ -1,0 +1,183 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowRight, Download } from "lucide-react";
+import { heroRoles, identity } from "@/data/portfolio";
+import { ease, externalProps, socials } from "./ui";
+
+function useTypewriter(words: string[]) {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const word = words[index];
+    const typed = !deleting && text === word;
+    const cleared = deleting && text === "";
+    const t = setTimeout(
+      () => {
+        if (typed) setDeleting(true);
+        else if (cleared) {
+          setDeleting(false);
+          setIndex((index + 1) % words.length);
+        } else setText(word.slice(0, text.length + (deleting ? -1 : 1)));
+      },
+      typed ? 1800 : cleared ? 300 : deleting ? 30 : 60,
+    );
+    return () => clearTimeout(t);
+  }, [text, deleting, index, words]);
+
+  return text;
+}
+
+const START = 1.5; // hero choreography starts as the preloader exits
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay: START + delay, ease },
+});
+
+function AvatarArt() {
+  return (
+    <svg viewBox="0 0 400 500" className="size-full" role="img" aria-label="Geometric developer avatar wearing a gaming headset">
+      <defs>
+        <linearGradient id="av-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#14161f" />
+          <stop offset="1" stopColor="#06070a" />
+        </linearGradient>
+        <radialGradient id="av-glow" cx="0.5" cy="0.42" r="0.5">
+          <stop offset="0" style={{ stopColor: "var(--accent)", stopOpacity: 0.35 }} />
+          <stop offset="1" style={{ stopColor: "var(--accent)", stopOpacity: 0 }} />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="500" fill="url(#av-bg)" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <line key={i} x1={i * 50} y1="0" x2={i * 50} y2="500" stroke="white" strokeOpacity="0.04" />
+      ))}
+      <circle cx="200" cy="215" r="190" fill="url(#av-glow)" />
+      {/* shoulders */}
+      <path d="M50 500c10-95 75-140 150-140s140 45 150 140Z" fill="#161922" stroke="white" strokeOpacity="0.12" />
+      <path d="m160 364 40 52 40-52" fill="none" className="stroke-accent" strokeWidth="4" strokeLinejoin="round" />
+      <rect x="176" y="296" width="48" height="74" rx="14" fill="#1b1e28" />
+      {/* head */}
+      <path d="M200 118 268 158l8 86-36 60-40 16-40-16-36-60 8-86Z" fill="#1f2330" stroke="white" strokeOpacity="0.16" />
+      <path d="m200 118 68 40-68 22-68-22Z" fill="white" fillOpacity="0.04" />
+      {/* hair */}
+      <path d="m128 172 20-62 52-20 56 14 26 58-20-12-24-22-38 8-40-8-18 24Z" fill="#0b0c11" />
+      {/* visor */}
+      <rect x="136" y="196" width="128" height="34" rx="17" className="fill-accent" fillOpacity="0.92" />
+      <rect x="150" y="203" width="56" height="5" rx="2.5" fill="white" fillOpacity="0.55" />
+      {/* headset */}
+      <path d="M116 214c0-110 168-110 168 0" fill="none" stroke="#2b2f3c" strokeWidth="10" strokeLinecap="round" />
+      <rect x="102" y="198" width="26" height="52" rx="11" fill="#2b2f3c" />
+      <rect x="272" y="198" width="26" height="52" rx="11" fill="#2b2f3c" />
+      <path d="M114 248c2 34 34 50 66 46" fill="none" stroke="#2b2f3c" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="182" cy="294" r="6" className="fill-accent" />
+      {/* chest glyph */}
+      <text x="200" y="462" textAnchor="middle" fontFamily="var(--font-jetbrains)" fontSize="30" className="fill-accent" fillOpacity="0.85">
+        {"</>"}
+      </text>
+    </svg>
+  );
+}
+
+export default function Hero() {
+  const role = useTypewriter(heroRoles);
+
+  return (
+    <section
+      id="home"
+      className="relative mx-auto grid min-h-[100dvh] max-w-7xl items-center gap-20 px-6 pb-24 pt-32 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10"
+    >
+      <div>
+        <motion.p {...rise(0)} className="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
+          <span className="h-px w-10 bg-accent" />
+          Hi, I am
+        </motion.p>
+        <motion.h1
+          {...rise(0.1)}
+          className="mt-5 font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-[0.88] tracking-[-0.045em]"
+        >
+          Billyammm<span className="text-accent">.</span>
+        </motion.h1>
+        <motion.div {...rise(0.2)} className="mt-6">
+          <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-2 font-mono text-xs text-white/70">
+            <span className="size-1.5 rounded-full bg-accent" />
+            (aka {identity.igns.join(" · ")})
+          </span>
+        </motion.div>
+        <motion.p
+          {...rise(0.3)}
+          className="mt-7 min-h-[2.6em] font-display text-xl text-white/85 sm:min-h-[1.4em] sm:text-2xl md:text-3xl"
+        >
+          <span className="sr-only">{heroRoles.join(". ")}</span>
+          <span aria-hidden="true">
+            {role}
+            <span className="caret ml-0.5 text-accent">▍</span>
+          </span>
+        </motion.p>
+
+        <motion.ul {...rise(0.4)} className="mt-9 flex gap-3" aria-label="Social links">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={label}
+                {...externalProps(href)}
+                className="liquid-glass press grid size-12 place-items-center rounded-[16px] text-white/80 hover:text-accent"
+              >
+                <Icon className="size-5" />
+              </a>
+            </li>
+          ))}
+        </motion.ul>
+
+        <motion.div {...rise(0.5)} className="mt-9 flex flex-wrap gap-4">
+          <a href="#contact" className="btn-accent press inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold">
+            Hire Me
+            <ArrowRight className="size-4" />
+          </a>
+          <a
+            href={identity.cvUrl}
+            download
+            className="liquid-glass-pill press inline-flex items-center gap-2 px-7 py-3.5 font-semibold text-white/90"
+          >
+            <Download className="size-4" />
+            Download CV
+          </a>
+        </motion.div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 40, rotate: 2 }}
+        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        transition={{ duration: 1, delay: START + 0.25, ease }}
+        className="relative mx-auto w-full max-w-[420px]"
+      >
+        <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-glow opacity-50 blur-3xl" />
+        <div className="liquid-glass p-2">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink">
+            {identity.avatar ? (
+              <Image src={identity.avatar} alt="Portrait of Billyammm" fill priority sizes="420px" className="object-cover" />
+            ) : (
+              <AvatarArt />
+            )}
+          </div>
+        </div>
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="liquid-glass-pill absolute -bottom-5 -left-3 flex items-center gap-2.5 whitespace-nowrap bg-ink/60 px-4 py-2.5 font-mono text-xs sm:-left-8"
+        >
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative size-2 rounded-full bg-emerald-400" />
+          </span>
+          Full-Stack Engineer · Player 1
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
