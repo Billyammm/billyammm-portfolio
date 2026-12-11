@@ -89,7 +89,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative mx-auto grid min-h-[100dvh] max-w-7xl items-center gap-20 px-6 pb-24 pt-32 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10"
+      className="relative mx-auto grid min-h-[100dvh] max-w-7xl items-center gap-20 px-6 pb-24 pt-36 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16"
     >
       <div>
         <motion.p {...rise(0)} className="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
@@ -98,20 +98,20 @@ export default function Hero() {
         </motion.p>
         <motion.h1
           {...rise(0.1)}
-          className="mt-5 font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-[0.88] tracking-[-0.045em]"
+          className="mt-6 font-display text-[clamp(3.5rem,12vw,9rem)] font-bold leading-[0.95] tracking-[-0.045em]"
         >
           Billyammm<span className="text-accent">.</span>
         </motion.h1>
-        <motion.div {...rise(0.2)} className="mt-6">
-          <span className="liquid-glass-pill inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 py-2 font-mono text-xs text-white/70">
+        <motion.div {...rise(0.2)} className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <p className="font-display text-xl font-medium tracking-tight text-white/90 sm:text-2xl">{identity.fullName}</p>
+          <span className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 font-mono text-xs text-white/60">
             <span className="size-1.5 rounded-full bg-accent" />
-            <span className="text-white/90">{identity.fullName}</span>
-            <span className="text-white/50">(aka {identity.igns.join(" · ")})</span>
+            aka {identity.igns.join(" · ")}
           </span>
         </motion.div>
         <motion.p
           {...rise(0.3)}
-          className="mt-7 min-h-[2.6em] font-display text-xl text-white/85 sm:min-h-[1.4em] sm:text-2xl md:text-3xl"
+          className="mt-10 min-h-[2.6em] border-l-2 border-accent/60 pl-5 font-display text-xl text-white/80 sm:min-h-[1.4em] sm:text-2xl md:text-3xl"
         >
           <span className="sr-only">{heroRoles.join(". ")}</span>
           <span aria-hidden="true">
@@ -120,7 +120,7 @@ export default function Hero() {
           </span>
         </motion.p>
 
-        <motion.ul {...rise(0.4)} className="mt-9 flex gap-3" aria-label="Social links">
+        <motion.ul {...rise(0.4)} className="mt-12 flex gap-3" aria-label="Social links">
           {socials.map(({ label, href, icon: Icon }) => (
             <li key={label}>
               <a
@@ -135,7 +135,7 @@ export default function Hero() {
           ))}
         </motion.ul>
 
-        <motion.div {...rise(0.5)} className="mt-9 flex flex-wrap gap-4">
+        <motion.div {...rise(0.5)} className="mt-8 flex flex-wrap gap-4">
           <a href="#contact" className="btn-accent press inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold">
             Hire Me
             <ArrowRight className="size-4" />
