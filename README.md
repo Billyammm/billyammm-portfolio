@@ -13,4 +13,4 @@ npm run build   # production build
 ```
 
 All content (bio, skills, services, projects, links) lives in `src/data/portfolio.ts`.
-Drop `public/avatar.png` and `public/cv.pdf` in, then set `identity.avatar` to `"/avatar.png"`.
+The hero photo is `public/profile.png` (`identity.avatar`); drop your CV in as `public/cv.pdf`.

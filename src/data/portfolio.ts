@@ -6,7 +6,6 @@ import {
   Crosshair,
   Database,
   FileCode2,
-  Gamepad2,
   Gauge,
   GitBranch,
   Hexagon,
@@ -18,7 +17,7 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Swords,
+  Users,
   Triangle,
   Wind,
   Wrench,
@@ -39,41 +38,41 @@ export const identity = {
   discord: "https://discord.com/users/fwydrice",
   // Drop your CV at /public/cv.pdf.
   cvUrl: "/cv.pdf",
-  // Set to "/avatar.png" once the image is in /public to replace the illustration.
-  avatar: "/avatar.png" as string | null,
+  // Path to the hero photo in /public; set to null to show the drawn illustration instead.
+  avatar: "/profile.png" as string | null,
 };
 
 export const heroRoles = [
   "Full-Stack Web & Mobile Developer",
   "Flutter & Next.js Engineer",
-  "UI/UX & Liquid Glass Enthusiast",
-  "Competitive Gamer // fwydrice",
+  "Front-End & UI/UX Developer",
+  "Backend & Database Engineer",
 ];
 
 export type Pillar = { title: string; body: string; icon: LucideIcon };
 
 export const about: { bio: string; pillars: Pillar[] } = {
-  bio: "I'm Billy Joe V. Almiro, known online as Billyammm. I build cross-platform mobile apps and modern full-stack web platforms, from the database schema to the last pixel of the interface. I care about clean architecture, realtime data that feels instant, and tactile Liquid Glass UI that people enjoy touching.",
+  bio: "I'm Billy Joe V. Almiro, a full-stack web and mobile developer known online as Billyammm. I design and build production-ready applications end to end: Flutter apps for iOS and Android, Next.js web platforms, and the APIs and databases behind them. I focus on clean, maintainable architecture, secure data handling and interfaces that are fast and easy to use.",
   pillars: [
     {
-      title: "Web & Mobile Apps",
-      body: "Flutter for native-feeling mobile, Next.js for fast, SEO-ready web, one product mindset.",
+      title: "Web & Mobile Development",
+      body: "Cross-platform Flutter apps and Next.js web platforms, taken from first requirement to production release.",
       icon: MonitorSmartphone,
     },
     {
-      title: "Liquid Glass UI/UX",
-      body: "Translucent layers, specular edges and motion that explains itself. Interfaces with depth.",
+      title: "UI/UX & Front-End",
+      body: "Responsive, accessible interfaces built on consistent design systems, with close attention to detail and performance.",
       icon: Palette,
     },
     {
-      title: "Full-Stack & Realtime DB",
-      body: "Supabase, PostgreSQL and row-level security, with realtime channels wired end to end.",
+      title: "Backend & Databases",
+      body: "PostgreSQL schemas, authentication, role-based access and realtime features designed to stay reliable as products grow.",
       icon: Database,
     },
     {
-      title: "Gamer Mindset (fwydrice)",
-      body: "Competitive play taught me to read the meta, iterate fast and stay calm under pressure.",
-      icon: Gamepad2,
+      title: "Problem Solving & Delivery",
+      body: "Clear priorities, steady communication and fast iteration, so projects ship on time and keep improving after launch.",
+      icon: Crosshair,
     },
   ],
 };
@@ -101,48 +100,48 @@ export type Service = { title: string; body: string; icon: LucideIcon };
 export const services: Service[] = [
   {
     title: "Full-Stack Web Development",
-    body: "Production Next.js apps with typed APIs, auth and databases, shipped to the edge.",
+    body: "End-to-end web applications with Next.js and TypeScript, covering authentication, APIs, databases and deployment.",
     icon: Layers,
   },
   {
     title: "Cross-Platform Mobile Apps (Flutter)",
-    body: "iOS and Android from one Flutter codebase, with native feel and smooth 60fps UI.",
+    body: "iOS and Android apps from a single Flutter codebase, with native performance and a consistent user experience.",
     icon: Smartphone,
   },
   {
-    title: "Front-End & Liquid Glass UI/UX Crafting",
-    body: "Design systems, glass surfaces and motion that make an interface feel premium.",
+    title: "Front-End & UI/UX Development",
+    body: "Responsive, accessible interfaces and reusable component systems, from Figma design to production code.",
     icon: Sparkles,
   },
   {
     title: "Database & Auth Architecture (Supabase / SQL)",
-    body: "Schemas, row-level security and role-based access that scale without surprises.",
+    body: "Relational schemas, authentication flows and row-level security policies that keep data accurate and protected.",
     icon: ShieldCheck,
   },
   {
     title: "API & Realtime Systems Integration",
-    body: "REST, webhooks and realtime channels for chat, notifications and live dashboards.",
+    body: "REST APIs, third-party integrations and realtime features such as messaging, notifications and live dashboards.",
     icon: Plug,
   },
   {
     title: "Performance & SEO Optimization",
-    body: "Core Web Vitals, metadata and rendering strategy tuned for speed and discoverability.",
+    body: "Audits and improvements to Core Web Vitals, rendering strategy and metadata for faster, more discoverable sites.",
     icon: Gauge,
   },
   {
     title: "Custom System Development",
-    body: "Internal tools and management systems built around how your team actually works.",
+    body: "Tailored internal tools and management systems built around your team's actual workflow.",
     icon: Wrench,
   },
   {
     title: "AI & Smart Workflow Integration",
-    body: "LLM features and automations wired into your product where they genuinely help.",
+    body: "Practical AI features and automations that reduce manual work and fit naturally into your product.",
     icon: Bot,
   },
   {
-    title: "Gamer & Community Web Tools",
-    body: "Squad hubs, stat trackers and community dashboards built by someone who plays.",
-    icon: Swords,
+    title: "Community & Gaming Platforms",
+    body: "Community hubs, stat trackers and dashboards built for active, engaged user bases.",
+    icon: Users,
   },
 ];
 
@@ -182,19 +181,19 @@ export const projects: Project[] = [
     preview: "closetx",
   },
   {
-    slug: "liquid-glass-portfolio",
-    title: "Billyammm Liquid Glass Portfolio",
+    slug: "portfolio",
+    title: "Personal Portfolio Website",
     kind: "Web",
     filters: ["Web"],
     summary:
-      "This site: an iOS 26-inspired Liquid Glass portfolio with a live DEV / GAMER mode switch.",
+      "A responsive, SEO-ready portfolio with a runtime theme switcher and smooth, accessible animation.",
     description:
-      "A single-page portfolio built as a design-system exercise: layered translucent glass, specular edges, concentric radii and a theme engine that swaps the entire accent palette between DEV and GAMER HUD modes at runtime.",
+      "Designed and developed from scratch as a single-page application. It runs on a reusable design system built with CSS custom properties, a theme engine that switches the full colour palette at runtime, and scroll-based animation that respects reduced-motion settings, all served as a fast static build.",
     highlights: [
-      "Reusable .liquid-glass design tokens in pure CSS",
-      "Runtime accent theming via CSS custom properties",
-      "Framer Motion choreography that respects reduced motion",
-      "Static, SEO-ready build with sitemap and Open Graph metadata",
+      "Reusable design tokens and component system",
+      "Runtime theming with CSS custom properties",
+      "Accessible animation with reduced-motion support",
+      "Static rendering with sitemap and Open Graph metadata",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     preview: "portfolio",
@@ -206,14 +205,14 @@ export const projects: Project[] = [
     title: "FwydStats Squad Hub",
     kind: "Web & App Concept",
     filters: ["Web", "Mobile"],
-    summary: "Gaming loadout & match-tracking dashboard built for competitive squads.",
+    summary: "Team performance dashboard for tracking matches, loadouts and player statistics in real time.",
     description:
-      "A squad command center: log matches, compare loadouts and watch team stats update live as teammates report results. Built on Supabase realtime so the whole squad sees the same scoreboard at the same moment.",
+      "A dashboard for competitive teams to log matches, manage shared loadouts and review player statistics. Supabase realtime keeps every teammate's view in sync the moment new results are recorded.",
     highlights: [
-      "Shared squad loadout library",
-      "Match logging with per-player stat breakdowns",
-      "Realtime scoreboard synced across the squad",
-      "Responsive layout for desktop and phone",
+      "Shared team loadout library",
+      "Match logging with per-player statistics",
+      "Realtime scoreboard synced across all users",
+      "Responsive layout for desktop and mobile",
     ],
     stack: ["Next.js", "Supabase", "Realtime"],
     preview: "fwydstats",

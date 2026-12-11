@@ -162,8 +162,8 @@ export default function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink">
             {identity.avatar ? (
               <>
-                {/* object-top: the 2:3 photo is cropped to 4:5 from the bottom so the hair is never cut */}
-                <Image src={identity.avatar} alt={`Portrait of ${identity.fullName}`} fill priority sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
+                {/* the 2:3 photo is cropped to 4:5; 30% keeps the head in frame and trims mostly from the bottom */}
+                <Image src={identity.avatar} alt={`Portrait of ${identity.fullName}`} fill priority sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-[50%_30%]" />
                 <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink/70 to-transparent" />
               </>
             ) : (
@@ -180,7 +180,7 @@ export default function Hero() {
             <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative size-2 rounded-full bg-emerald-400" />
           </span>
-          Full-Stack Engineer · Player 1
+          Full-Stack Developer · Web & Mobile
         </motion.div>
       </motion.div>
     </section>

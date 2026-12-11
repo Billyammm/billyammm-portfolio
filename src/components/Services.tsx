@@ -17,7 +17,7 @@ export default function Services() {
       <SectionHeading
         eyebrow="What I do"
         title="Services"
-        sub="From first wireframe to production deploy. Hover or tap a card to light it up."
+        sub="From planning and design through development, deployment and ongoing support."
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {services.map(({ title, body, icon: Icon }, i) => {

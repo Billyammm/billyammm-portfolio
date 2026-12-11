@@ -3,7 +3,7 @@
 import { navLinks } from "@/data/portfolio";
 import { externalProps, socials } from "./ui";
 
-const builds = ["Web Platforms", "Flutter Mobile Apps", "Liquid Glass UI/UX", "Realtime Databases", "Gamer Tools"];
+const builds = ["Web Platforms", "Flutter Mobile Apps", "UI/UX & Front-End", "Databases & APIs", "Custom Systems"];
 
 export default function Footer() {
   return (

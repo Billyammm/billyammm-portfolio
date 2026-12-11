@@ -55,7 +55,7 @@ export default function Contact() {
       <SectionHeading
         eyebrow="Contact"
         title="Let's Work Together"
-        sub="Have a product idea, a mobile app to ship, or a squad tool to build? My inbox is open."
+        sub="Have a project in mind or an opportunity to discuss? Reach out and I will get back to you."
       />
       <div className="grid gap-4 sm:grid-cols-2">
         {socials.map(({ label, href, handle, icon: Icon }, i) => (

@@ -7,7 +7,7 @@ import { Reveal, SectionHeading } from "./ui";
 export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading eyebrow="Loadout" title="Skills & Tools" sub="The stack I reach for when shipping web and mobile products." />
+      <SectionHeading eyebrow="Tech stack" title="Skills & Tools" sub="The technologies I use to design, build and ship web and mobile products." />
       {/* flex-wrap (not grid) so the last row of 13 tiles stays centered */}
       <ul className="flex flex-wrap justify-center gap-4">
         {skills.map(({ name, icon: Icon, color }, i) => (

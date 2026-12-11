@@ -9,7 +9,7 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 const siteUrl = "https://billyammm-portfolio.vercel.app";
 const fullName = "Billy Joe V. Almiro";
 const title = `${fullName} · Billyammm (fwydrice) | Full-Stack Web & Mobile Developer`;
-const description = `${fullName} (Billyammm) builds cross-platform Flutter apps and full-stack Next.js platforms with realtime databases and tactile Liquid Glass UI/UX.`;
+const description = `${fullName} (Billyammm) builds cross-platform Flutter apps and full-stack Next.js platforms backed by secure, scalable databases and APIs.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
