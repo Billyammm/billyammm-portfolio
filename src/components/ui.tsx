@@ -1,8 +1,8 @@
 "use client";
 
-import type { ComponentType, ReactNode, SVGProps } from "react";
+import { useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { identity } from "@/data/portfolio";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -11,14 +11,6 @@ export function GitHubIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
       <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3" />
-    </svg>
-  );
-}
-
-export function LinkedInIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
     </svg>
   );
 }
@@ -69,17 +61,61 @@ export function externalProps(href: string) {
   return href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 }
 
-export const socials: {
+/** A contact channel: `href` opens a link, `copy` copies text to the clipboard instead. */
+export type Social = {
   label: string;
-  href: string;
   handle: string;
   icon: ComponentType<{ className?: string }>;
-}[] = [
-  { label: "GitHub", href: identity.github, handle: "@Billyammm", icon: GitHubIcon },
-  { label: "LinkedIn", href: identity.linkedin, handle: "in/billyammm", icon: LinkedInIcon },
-  { label: "Discord", href: identity.discord, handle: identity.igns[0], icon: DiscordIcon },
+  href?: string;
+  copy?: string;
+};
+
+export const socials: Social[] = [
   { label: "Email", href: `mailto:${identity.email}`, handle: identity.email, icon: Mail },
+  { label: "Phone", href: `tel:${identity.phone.replace(/\s/g, "")}`, handle: identity.phone, icon: Phone },
+  { label: "GitHub", href: identity.github, handle: "@Billyammm", icon: GitHubIcon },
+  { label: "Discord", copy: identity.discord, handle: identity.discord, icon: DiscordIcon },
 ];
+
+/** Renders a social as a link, or as a copy button; `children` receives whether it was just copied. */
+export function SocialAction({
+  social,
+  className,
+  children,
+}: {
+  social: Social;
+  className: string;
+  children: (copied: boolean) => ReactNode;
+}) {
+  const [copied, setCopied] = useState(false);
+  if (social.copy) {
+    const text = social.copy;
+    return (
+      <button
+        type="button"
+        aria-label={`Copy ${social.label} username ${text}`}
+        className={className}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+          } catch {
+            // clipboard blocked (e.g. insecure context): the handle stays visible to copy by hand
+          }
+        }}
+      >
+        {children(copied)}
+      </button>
+    );
+  }
+  const href = social.href ?? "#";
+  return (
+    <a href={href} aria-label={`${social.label}: ${social.handle}`} {...externalProps(href)} className={className}>
+      {children(false)}
+    </a>
+  );
+}
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 

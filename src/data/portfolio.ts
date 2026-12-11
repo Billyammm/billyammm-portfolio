@@ -35,11 +35,11 @@ export const identity = {
   github: "https://github.com/Billyammm",
   repo: "https://github.com/Billyammm/billyammm-portfolio",
   liveUrl: "https://billyammm-portfolio.vercel.app",
-  // TODO: replace these three placeholders with your real contact handles.
-  email: "hello@billyammm.dev",
-  linkedin: "https://www.linkedin.com/in/billyammm",
-  discord: "https://discord.com/users/fwydrice",
-  // Drop your CV at /public/cv.pdf.
+  email: "almirobillyjoev@gmail.com",
+  phone: "+63 945 692 1515",
+  // Discord has no username-based profile URL, so the site copies this handle on click.
+  discord: "fwydrice_",
+  // Built from cv/cv.html (see README).
   cvUrl: "/cv.pdf",
   // Path to the hero photo in /public; set to null to show the drawn illustration instead.
   avatar: "/profile.png" as string | null,

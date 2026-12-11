@@ -1,7 +1,8 @@
 "use client";
 
 import { navLinks } from "@/data/portfolio";
-import { externalProps, socials } from "./ui";
+import { Check } from "lucide-react";
+import { SocialAction, socials } from "./ui";
 
 const builds = ["Web Platforms", "Flutter Mobile Apps", "UI/UX & Front-End", "Databases & APIs", "Custom Systems"];
 
@@ -53,16 +54,14 @@ export default function Footer() {
             DESIGNED &amp; BUILT BY BILLY JOE V. ALMIRO · BILLYAMMM // FWYDRICE
           </p>
           <ul className="flex gap-2">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-label={label}
-                  {...externalProps(href)}
+            {socials.map((s) => (
+              <li key={s.label}>
+                <SocialAction
+                  social={s}
                   className="liquid-glass press grid size-11 place-items-center rounded-[14px] text-white/70 hover:text-accent"
                 >
-                  <Icon className="size-4" />
-                </a>
+                  {(copied) => (copied ? <Check className="size-4 text-accent" /> : <s.icon className="size-4" />)}
+                </SocialAction>
               </li>
             ))}
           </ul>

@@ -13,4 +13,4 @@ npm run build   # production build
 ```
 
 All content (bio, skills, services, projects, links) lives in `src/data/portfolio.ts`.
-The hero photo is `public/profile.png` (`identity.avatar`); drop your CV in as `public/cv.pdf`.
+The hero photo is `public/profile.png` (`identity.avatar`); the CV source is `cv/cv.html`; re-export it to `public/cv.pdf` with `msedge --headless --no-pdf-header-footer --print-to-pdf=public/cv.pdf cv/cv.html`.

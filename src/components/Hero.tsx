@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Check, Download } from "lucide-react";
 import { heroRoles, identity } from "@/data/portfolio";
-import { ease, externalProps, socials } from "./ui";
+import { SocialAction, ease, socials } from "./ui";
 
 function useTypewriter(words: string[]) {
   const [index, setIndex] = useState(0);
@@ -121,16 +121,14 @@ export default function Hero() {
         </motion.p>
 
         <motion.ul {...rise(0.4)} className="mt-12 flex gap-3" aria-label="Social links">
-          {socials.map(({ label, href, icon: Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                aria-label={label}
-                {...externalProps(href)}
+          {socials.map((s) => (
+            <li key={s.label}>
+              <SocialAction
+                social={s}
                 className="liquid-glass press grid size-12 place-items-center rounded-[16px] text-white/80 hover:text-accent"
               >
-                <Icon className="size-5" />
-              </a>
+                {(copied) => (copied ? <Check className="size-5 text-accent" /> : <s.icon className="size-5" />)}
+              </SocialAction>
             </li>
           ))}
         </motion.ul>
