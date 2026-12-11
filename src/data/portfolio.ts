@@ -226,6 +226,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Firebase"],
     preview: "/projects/jcchua-associates.webp",
     live: "https://architectrealtor.vercel.app",
+    repo: "https://github.com/Abacan01/archi",
   },
   {
     slug: "buceo-anilao",
