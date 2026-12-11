@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { navLinks } from "@/data/portfolio";
 import { Check } from "lucide-react";
 import { SocialAction, socials } from "./ui";
@@ -8,12 +9,12 @@ const builds = ["Web Platforms", "Flutter Mobile Apps", "UI/UX & Front-End", "Da
 
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-7xl px-6 pb-10 pt-24">
-      <div className="liquid-glass glass-static p-8 sm:p-12">
-        <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr]">
+    <footer className="mx-auto max-w-7xl px-6 pb-8 pt-12">
+      <div className="liquid-glass glass-static p-6 sm:p-8">
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <p className="font-mono text-xs tracking-[0.4em] text-accent">THE LAST FRAME</p>
-            <p className="mt-6 font-display text-[clamp(2.6rem,7vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em]">
+            <p className="mt-4 font-display text-[clamp(1.6rem,3.2vw,2.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
               Let&apos;s build
               <br />
               something
@@ -24,24 +25,24 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 self-end">
             <nav aria-label="Footer">
               <h2 className="font-mono text-xs tracking-[0.3em] text-white/45">NAVIGATION</h2>
-              <ul className="mt-5 space-y-3">
-                {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
+              <ul className="mt-3 space-y-1.5">
+                {[...navLinks, { label: "Contact", href: "/contact" }].map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="text-sm text-white/70 transition-colors hover:text-accent">
+                    <Link href={l.href} className="text-sm text-white/70 transition-colors hover:text-accent">
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
             <div>
               <h2 className="font-mono text-xs tracking-[0.3em] text-white/45">WHAT I BUILD</h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3 space-y-1.5">
                 {builds.map((b) => (
                   <li key={b}>
-                    <a href="#services" className="text-sm text-white/70 transition-colors hover:text-accent">
+                    <Link href="/services" className="text-sm text-white/70 transition-colors hover:text-accent">
                       {b}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -49,7 +50,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
+        <div className="mt-8 flex flex-col-reverse items-center justify-between gap-5 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-center font-mono text-[11px] tracking-[0.2em] text-white/45">
             DESIGNED &amp; BUILT BY BILLY JOE V. ALMIRO · BILLYAMMM // FWYDRICE
           </p>

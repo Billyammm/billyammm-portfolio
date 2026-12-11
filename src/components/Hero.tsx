@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Download } from "lucide-react";
+import Link from "next/link";
 import { heroRoles, identity } from "@/data/portfolio";
 import { SocialAction, ease, socials } from "./ui";
 
@@ -134,10 +135,10 @@ export default function Hero() {
         </motion.ul>
 
         <motion.div {...rise(0.5)} className="mt-8 flex flex-wrap gap-4">
-          <a href="#contact" className="btn-accent press inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold">
+          <Link href="/contact" className="btn-accent press inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold">
             Hire Me
             <ArrowRight className="size-4" />
-          </a>
+          </Link>
           <a
             href={identity.cvUrl}
             download

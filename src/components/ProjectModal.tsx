@@ -103,41 +103,44 @@ export function ProjectPreview({ kind }: { kind: Project["preview"] }) {
 
 }
 
+/** Icon link with a small label that pops up on hover or keyboard focus. */
+function LinkIcon({ href, label, tip, children }: { href: string; label: string; tip: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="group/link press relative grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-ink px-2 py-1 font-mono text-[11px] text-white opacity-0 shadow-lg transition-opacity group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
+      >
+        {tip}
+      </span>
+    </a>
+  );
+}
+
 export function ProjectLinks({ project, className = "" }: { project: Project; className?: string }) {
   return (
     <div className={`flex gap-2 ${className}`}>
       {project.live && (
-        <a
-          href={project.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} live site`}
-          className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
-        >
+        <LinkIcon href={project.live} label={`${project.title} live site`} tip="Live site">
           <ExternalLink className="size-4" />
-        </a>
+        </LinkIcon>
       )}
       {project.apk && (
-        <a
-          href={project.apk}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} Android APK download`}
-          className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
-        >
+        <LinkIcon href={project.apk} label={`${project.title} Android APK download`} tip="Download APK">
           <Download className="size-4" />
-        </a>
+        </LinkIcon>
       )}
       {project.repo && (
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} source code on GitHub`}
-          className="press grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-accent hover:text-accent"
-        >
+        <LinkIcon href={project.repo} label={`${project.title} source code on GitHub`} tip="GitHub">
           <GitHubIcon className="size-4" />
-        </a>
+        </LinkIcon>
       )}
     </div>
   );

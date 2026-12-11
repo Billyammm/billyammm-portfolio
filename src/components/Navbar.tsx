@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, animate, motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/portfolio";
 import { Monogram, ease } from "./ui";
@@ -55,60 +57,9 @@ function ModeSwitch() {
   );
 }
 
-const NAV_OFFSET = 96; // matches section scroll-margin-top (6rem) under the floating navbar
-
-/** Eased glide to an in-page anchor; any wheel/touch/key input hands control back to the user. */
-function glideTo(hash: string) {
-  const target = document.querySelector<HTMLElement>(hash);
-  if (!target) return false;
-  const to = hash === "#home" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET);
-  history.pushState(null, "", hash);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo({ top: to, behavior: "instant" });
-    return true;
-  }
-  const distance = Math.abs(to - window.scrollY);
-  const controls = animate(window.scrollY, to, {
-    duration: Math.min(1.4, 0.5 + distance / 3000),
-    ease: [0.65, 0, 0.35, 1],
-    onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
-  });
-  const stop = () => controls.stop();
-  const events = ["wheel", "touchstart", "keydown"] as const;
-  events.forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
-  controls.then(() => events.forEach((ev) => window.removeEventListener(ev, stop)));
-  return true;
-}
-
-/** Tracks which section sits under the middle of the viewport. */
-function useActiveSection() {
-  const [active, setActive] = useState("#home");
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    document.querySelectorAll("section[id]").forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
-  return active;
-}
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const active = useActiveSection();
-
-  // One delegated handler gives every in-page link (nav, drawer, Hire Me, footer) the same glide.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-      const hash = link?.getAttribute("href");
-      if (hash && hash.length > 1 && glideTo(hash)) e.preventDefault();
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
+  const active = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -127,15 +78,15 @@ export default function Navbar() {
         aria-label="Primary"
         className="liquid-glass-pill mx-auto flex max-w-5xl items-center justify-between gap-3 bg-ink/40 py-2 pl-2.5 pr-2"
       >
-        <a href="#home" className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Billyammm, back to top">
+        <Link href="/" className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Billyammm, home">
           <Monogram className="size-9 text-white" />
           <span className="hidden font-display text-[15px] font-bold tracking-tight sm:block">Billyammm</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
                 aria-current={active === l.href ? "true" : undefined}
                 className={`relative isolate block rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
@@ -153,7 +104,7 @@ export default function Navbar() {
                   </motion.span>
                 )}
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -196,21 +147,21 @@ export default function Navbar() {
               </button>
             </div>
             <ul className="mt-16 flex flex-col gap-2">
-              {[...navLinks, { label: "Contact", href: "#contact" }].map((l, i) => (
+              {[...navLinks, { label: "Contact", href: "/contact" }].map((l, i) => (
                 <motion.li
                   key={l.href}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 * i, duration: 0.5, ease }}
                 >
-                  <a
+                  <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className="flex items-baseline gap-4 py-2 font-display text-4xl font-bold tracking-tight text-white/90 hover:text-accent sm:text-5xl"
                   >
                     <span className="font-mono text-xs text-accent">0{i + 1}</span>
                     {l.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
