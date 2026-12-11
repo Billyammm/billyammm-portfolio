@@ -55,7 +55,7 @@ export const heroRoles = [
 export type Pillar = { title: string; body: string; icon: LucideIcon };
 
 export const about: { bio: string; pillars: Pillar[] } = {
-  bio: "I'm Billy Joe V. Almiro, a full-stack web and mobile developer known online as Billyammm. I design and build production-ready applications end to end: Flutter apps for iOS and Android, Next.js web platforms, and the APIs and databases behind them. I focus on clean, maintainable architecture, secure data handling and interfaces that are fast and easy to use.",
+  bio: "I'm Billy Joe V. Almiro, a full-stack web and mobile developer known online as Billyammm. I design and build production-ready applications end to end: Flutter apps for iOS and Android, Next.js web platforms, and the APIs and databases behind them. I focus on clean, maintainable architecture, secure data handling and interfaces that are fast and easy to use. During my internship at Digiscribe Transcription Corp., I led a team in moving a client website to a headless CMS and handled hands-on IT support.",
   pillars: [
     {
       title: "Web & Mobile Development",
