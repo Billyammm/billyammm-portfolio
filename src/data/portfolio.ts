@@ -159,7 +159,8 @@ export type Project = {
   description: string;
   highlights: string[];
   stack: string[];
-  preview: "closetx" | "portfolio" | "fwydstats";
+  /** A built-in mockup, or a screenshot path in /public/projects. */
+  preview: "closetx" | "portfolio" | "fwydstats" | `/projects/${string}`;
   live?: string;
   repo?: string;
 };
@@ -168,20 +169,77 @@ export const projects: Project[] = [
   {
     slug: "closetx",
     title: "ClosetX",
-    kind: "Mobile / Full-Stack",
-    filters: ["Mobile"],
+    kind: "Capstone · Mobile / Full-Stack",
+    filters: ["Mobile", "Web"],
     summary:
       "Social fashion & designer marketplace with role-based access and realtime messaging.",
     description:
-      "ClosetX connects shoppers with independent designers. Guests can browse, shoppers can follow and message, and designers publish drops to their audience. Supabase powers auth, storage and realtime, with PostgreSQL row-level security enforcing who can see and change what.",
+      "My capstone project: a virtual wardrobe and designer marketplace built in Flutter for mobile and the web. ClosetX connects shoppers with independent designers. Guests can browse, shoppers can follow and message, and designers publish drops to their audience. Supabase powers auth, storage and realtime, with PostgreSQL row-level security enforcing who can see and change what.",
     highlights: [
-      "Guest / Shopper / Designer roles with role-based access control",
+      "Guest / Shopper / Designer roles, with Google sign-in and guest browsing",
       "1-to-1 realtime messaging with read receipts",
       "Brand release notifications for followed designers",
       "Row-level security policies on every table",
     ],
     stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "RBAC"],
     preview: "closetx",
+    live: "https://closetxapp.vercel.app",
+    repo: "https://github.com/Billyammm/ClosetX",
+  },
+  {
+    slug: "closetx-admin",
+    title: "ClosetX Admin Dashboard",
+    kind: "Capstone · Web Admin Panel",
+    filters: ["Web"],
+    summary: "Secure admin dashboard for moderating designers, reviewing designs and tracking platform activity.",
+    description:
+      "The web control centre behind the ClosetX app, built as part of my capstone. Administrators sign in through Supabase Auth to review designer applications, approve or decline submitted designs, read design feedback and follow platform activity on live charts, all against the same database the mobile app uses.",
+    highlights: [
+      "Designer application review queue with accept / decline",
+      "Design asset approval with filters by status and designer",
+      "Design reviews, feedback and shopper saves overview",
+      "Analytics charts and light / dark theme",
+    ],
+    stack: ["JavaScript", "Tailwind CSS", "Supabase", "Chart.js"],
+    preview: "/projects/closetx-admin.webp",
+    live: "https://closetx-admin-alpha.vercel.app",
+    repo: "https://github.com/Billyammm/ClosetX/tree/main/admin-dashboard",
+  },
+  {
+    slug: "jcchua",
+    title: "JCCHUA & Associates",
+    kind: "Web / Team Project",
+    filters: ["Web"],
+    summary: "Portfolio website for an architecture practice, built with a team as Project Lead during my internship.",
+    description:
+      "A website for the sustainable residential and commercial architecture practice of Arch. Joseph C. Chua, built with a development team during my internship at Digiscribe Transcription Corp., where I served as Project Lead. It presents the firm's philosophy, a categorised project portfolio and a gallery, with an admin login for managing the site.",
+    highlights: [
+      "Led the team and distributed tasks as Project Lead",
+      "Residential and commercial project portfolio",
+      "Gallery view and contact page",
+      "Admin log-in backed by Firebase",
+    ],
+    stack: ["Next.js", "React", "Firebase"],
+    preview: "/projects/jcchua-associates.webp",
+    live: "https://architectrealtor.vercel.app",
+  },
+  {
+    slug: "buceo-anilao",
+    title: "Buceo Anilao Beach & Dive Resort",
+    kind: "Web",
+    filters: ["Web"],
+    summary: "Multilingual resort and dive centre website with a package calculator and booking inquiries.",
+    description:
+      "A full website for a boutique beach and dive resort in Mabini, Batangas, covering rooms, the PADI dive centre, blackwater night diving and a marine life gallery. Guests can switch between four languages, build a stay-and-dive package and send a booking inquiry straight from the page.",
+    highlights: [
+      "Four-language switcher (EN, ES, DE, FR)",
+      "Stay & dive package calculator",
+      "Interactive dive site explorer and marine life gallery",
+      "Booking and availability inquiry forms",
+    ],
+    stack: ["HTML", "Tailwind CSS", "JavaScript"],
+    preview: "/projects/buceo-anilao.webp",
+    live: "https://buceo-anilao-resort.vercel.app",
   },
   {
     slug: "portfolio",

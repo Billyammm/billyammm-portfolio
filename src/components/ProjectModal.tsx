@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ExternalLink, X } from "lucide-react";
@@ -93,6 +94,13 @@ export function Modal({
 export function ProjectPreview({ kind }: { kind: Project["preview"] }) {
   const frame =
     "relative grid h-full place-items-center overflow-hidden rounded-[20px] bg-[radial-gradient(120%_90%_at_50%_0%,var(--glow),transparent_70%)] bg-ink";
+
+  if (kind.startsWith("/"))
+    return (
+      <div className={frame} aria-hidden="true">
+        <Image src={kind} alt="" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover object-top" />
+      </div>
+    );
 
   if (kind === "closetx")
     return (
