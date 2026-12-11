@@ -28,6 +28,7 @@ import {
 
 export const identity = {
   name: "Billyammm",
+  fullName: "Billy Joe V. Almiro",
   igns: ["fwydrice", "billyummy"],
   github: "https://github.com/Billyammm",
   repo: "https://github.com/Billyammm/billyammm-portfolio",
@@ -52,7 +53,7 @@ export const heroRoles = [
 export type Pillar = { title: string; body: string; icon: LucideIcon };
 
 export const about: { bio: string; pillars: Pillar[] } = {
-  bio: "I build cross-platform mobile apps and modern full-stack web platforms, from the database schema to the last pixel of the interface. I care about clean architecture, realtime data that feels instant, and tactile Liquid Glass UI that people enjoy touching.",
+  bio: "I'm Billy Joe V. Almiro, known online as Billyammm. I build cross-platform mobile apps and modern full-stack web platforms, from the database schema to the last pixel of the interface. I care about clean architecture, realtime data that feels instant, and tactile Liquid Glass UI that people enjoy touching.",
   pillars: [
     {
       title: "Web & Mobile Apps",

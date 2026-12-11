@@ -103,9 +103,10 @@ export default function Hero() {
           Billyammm<span className="text-accent">.</span>
         </motion.h1>
         <motion.div {...rise(0.2)} className="mt-6">
-          <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-2 font-mono text-xs text-white/70">
+          <span className="liquid-glass-pill inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 py-2 font-mono text-xs text-white/70">
             <span className="size-1.5 rounded-full bg-accent" />
-            (aka {identity.igns.join(" · ")})
+            <span className="text-white/90">{identity.fullName}</span>
+            <span className="text-white/50">(aka {identity.igns.join(" · ")})</span>
           </span>
         </motion.div>
         <motion.p
@@ -160,7 +161,7 @@ export default function Hero() {
         <div className="liquid-glass p-2">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink">
             {identity.avatar ? (
-              <Image src={identity.avatar} alt="Portrait of Billyammm" fill priority sizes="420px" className="object-cover" />
+              <Image src={identity.avatar} alt={`Portrait of ${identity.fullName}`} fill priority sizes="420px" className="object-cover" />
             ) : (
               <AvatarArt />
             )}

@@ -7,19 +7,22 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const siteUrl = "https://billyammm-portfolio.vercel.app";
-const title = "Billyammm (fwydrice) | Full-Stack Web & Mobile Developer";
-const description =
-  "Billyammm builds cross-platform Flutter apps and full-stack Next.js platforms with realtime databases and tactile Liquid Glass UI/UX.";
+const fullName = "Billy Joe V. Almiro";
+const title = `${fullName} · Billyammm (fwydrice) | Full-Stack Web & Mobile Developer`;
+const description = `${fullName} (Billyammm) builds cross-platform Flutter apps and full-stack Next.js platforms with realtime databases and tactile Liquid Glass UI/UX.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
   alternates: { canonical: siteUrl },
+  authors: [{ name: fullName, url: siteUrl }],
+  creator: fullName,
+  keywords: [fullName, "Billyammm", "fwydrice", "Full-Stack Developer", "Flutter", "Next.js"],
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Billyammm Portfolio",
+    siteName: `${fullName} Portfolio`,
     title,
     description,
   },

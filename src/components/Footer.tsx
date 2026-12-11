@@ -50,7 +50,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col-reverse items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-center font-mono text-[11px] tracking-[0.2em] text-white/45">
-            DESIGNED &amp; BUILT BY BILLYAMMM // FWYDRICE
+            DESIGNED &amp; BUILT BY BILLY JOE V. ALMIRO · BILLYAMMM // FWYDRICE
           </p>
           <ul className="flex gap-2">
             {socials.map(({ label, href, icon: Icon }) => (
