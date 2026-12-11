@@ -190,6 +190,25 @@ export const projects: Project[] = [
     repo: "https://github.com/Billyammm/ClosetX",
   },
   {
+    slug: "sk-express-desk",
+    title: "SK Express Desk",
+    kind: "Web / Offline-First App",
+    filters: ["Web"],
+    summary:
+      "Offline-ready document desk for the SK of Brgy. San Teodoro: issue, print and log barangay certificates.",
+    description:
+      "A front-desk app for the Sangguniang Kabataan of Brgy. San Teodoro, Mabini, Batangas. Staff issue certificates in three steps (choose the document, pick the resident, set the purpose and fee) with a live preview and auto-numbered control numbers, then print straight from the browser. Everything is stored locally in the browser, so the desk keeps working without internet.",
+    highlights: [
+      "3-step issuing flow for clearance, indigency, KK membership and notary endorsement",
+      "PDF template vault with live document preview and auto control numbers",
+      "Residents & KK directory for repeat requests",
+      "Works offline with a local vault, plus a daily log and USB backup",
+    ],
+    stack: ["React", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "PWA"],
+    preview: "/projects/sk-express-desk.webp",
+    live: "https://sk-express-desk.vercel.app",
+  },
+  {
     slug: "jcchua",
     title: "JCCHUA & Associates",
     kind: "Web / Team Project",
