@@ -210,6 +210,26 @@ export const projects: Project[] = [
     repo: "https://github.com/Billyammm/sk-express-desk",
   },
   {
+    slug: "san-teodoro-toda",
+    title: "San Teodoro TODA Express",
+    kind: "Web / Realtime App",
+    filters: ["Web"],
+    summary:
+      "Live tricycle terminal queue and commuter ping system for Brgy. San Teodoro, with no install or login.",
+    description:
+      "A tricycle dispatch system designed for Barangay San Teodoro, Mabini, Batangas. Commuters scan a QR code at the waiting shed and tap their pickup point, and the terminal dispatcher sees the request right away and assigns the next tricycle in line. The live demo shows the commuter's phone and the dispatch board side by side and syncs between browser tabs. An optional Supabase Realtime mode syncs across devices.",
+    highlights: [
+      "Two-tap commuter ping with a live tricycle tracker",
+      "First-in, first-out dispatch board with seat counts, wait timers and undo",
+      "Tagalog / English commuter screen and printable QR poster",
+      "Trip log with daily summary and CSV export",
+    ],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Vitest"],
+    preview: "/projects/san-teodoro-toda.webp",
+    live: "https://san-teodoro-toda.vercel.app",
+    repo: "https://github.com/Billyammm/san-teodoro-toda",
+  },
+  {
     slug: "jcchua",
     title: "JCCHUA & Associates",
     kind: "Web / Team Project",
