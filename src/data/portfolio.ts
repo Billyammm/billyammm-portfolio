@@ -190,6 +190,26 @@ export const projects: Project[] = [
     repo: "https://github.com/Billyammm/ClosetX",
   },
   {
+    slug: "decksync",
+    title: "DeckSync",
+    kind: "Web / Offline-First PWA",
+    filters: ["Web"],
+    summary:
+      "Offline boat and dive manifest for Anilao dive shops, with QR check-in, tablet-to-tablet sync and A4 or thermal printing.",
+    description:
+      "A boat and dive manifest for pier-side dive shops, resorts and boat captains in Mabini / Anilao, Batangas, where there is often no signal and paper manifests slow down boarding and clearance. Crews check in divers, collect signed waivers and run a roll call for every dive. Everything is stored on the tablet, so it keeps working without internet, and two tablets can combine their manifests with no server.",
+    highlights: [
+      "Serverless WebRTC sync between tablets, paired by QR code. Compacting the SDP cut codes by about 54% (830 to 380 characters), so the QR shrank from 97×97 to 77×77 modules with medium error correction for easier scanning",
+      "QR diver check-in by camera or pasted text, on-screen waiver signatures, and a Pier / Out / Returned roll call that blocks anyone without a signed waiver",
+      "IndexedDB storage with a localStorage recovery copy, JSON backup and restore, and a service worker for offline starts",
+      "One print system for A4 manifests designed for Coast Guard and tourism clearance, plus 58 mm / 80 mm thermal strips with cut-off boarding tags",
+    ],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "WebRTC", "IndexedDB", "PWA", "jsQR"],
+    preview: "/projects/decksync.webp",
+    live: "https://decksync.vercel.app",
+    repo: "https://github.com/Billyammm/decksync",
+  },
+  {
     slug: "sk-express-desk",
     title: "SK Express Desk",
     kind: "Web / Offline-First App",

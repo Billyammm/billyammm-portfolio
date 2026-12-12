@@ -1,10 +1,10 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-12, at commit `a7cc160` (PR #1 merged)._
+_Last updated: 2026-12-12, with the DeckSync project card._
 
 ## Current state
 
-The site is live and up to date with `main`. The build and lint both pass, and no work is half-finished.
+The site is live. It deploys from `main`, which includes the DeckSync project card. The build and lint both pass.
 
 | | |
 | --- | --- |
@@ -16,6 +16,20 @@ The site is live and up to date with `main`. The build and lint both pass, and n
 **Pushing to `main` deploys to production.** There are no environment variables and no tests; check changes with `npm run lint` and `npm run build`.
 
 The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Vercel project with that name was deleted on 2026-12-12. If you run `vercel` in this folder, link it to `billyammm-portfolio` so the duplicate isn't created again.
+
+## Completed
+
+- **Removed** the unused `public/projects/closetx-admin.webp`.
+- **SK Express Desk text verified** against its README and code. The vault highlight now mentions uploading your own
+  PDF forms and placing fields, and the stack lists Dexie and pdf.js.
+- **DeckSync project card (2026-12-12):** entry in `src/data/portfolio.ts` and screenshot `public/projects/decksync.webp`. The card and pop-up were checked in Chrome at 375, 768, 1024 and 1440px, with no clipped text or sideways scrolling.
+
+## Status & decisions
+
+- **DeckSync sits second,** after ClosetX and next to the other offline-first app. It uses the standard card, not a special featured one.
+- **DeckSync wording follows its own README.** The A4 manifest is "designed for" Coast Guard and tourism clearance. It is a draft, not an official form, and the app hasn't been tried on real tablets or a thermal printer. Don't strengthen these claims until that changes.
+- **CV stays as is.** SK Express Desk and San Teodoro TODA Express are deliberately not on `cv/cv.html`: the CV
+  already fills 2 A4 pages, and adding them made it 3. Revisit only if something else on the CV is cut. DeckSync isn't on it either.
 
 ## Where things are
 
@@ -42,6 +56,7 @@ Before writing Next.js code, read `AGENTS.md`: this version differs from older o
 | Project | Live | Repo |
 | --- | --- | --- |
 | ClosetX (capstone) | https://closetxapp.vercel.app | `Billyammm/ClosetX` |
+| DeckSync | https://decksync.vercel.app | `Billyammm/decksync` |
 | SK Express Desk | https://sk-express-desk.vercel.app | `Billyammm/sk-express-desk` |
 | San Teodoro TODA Express | https://san-teodoro-toda.vercel.app | `Billyammm/san-teodoro-toda` |
 | JCCHUA & Associates (team) | https://architectrealtor.vercel.app | `Abacan01/archi` |
@@ -49,14 +64,7 @@ Before writing Next.js code, read `AGENTS.md`: this version differs from older o
 
 The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a new version is released.
 
-## Open items
+## Next steps
 
 - **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
-
-## Recent decisions (2026-12-12)
-
-- **CV stays as is.** SK Express Desk and San Teodoro TODA Express are deliberately not on `cv/cv.html`: the CV
-  already fills 2 A4 pages, and adding them made it 3. Revisit only if something else on the CV is cut.
-- **SK Express Desk text verified** against its README and code. The vault highlight now mentions uploading your own
-  PDF forms and placing fields, and the stack lists Dexie and pdf.js.
-- **Removed** the unused `public/projects/closetx-admin.webp`.
+- **Small layout flaw:** at 1024px wide, "Read More" on the ClosetX card wraps to two lines because that card has three link icons.
