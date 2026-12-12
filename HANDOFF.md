@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-12, at commit `f7da328`._
+_Last updated: 2026-12-12, on branch `claude/handoff-open-items` (pull request pending)._
 
 ## Current state
 
@@ -51,7 +51,12 @@ The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a n
 
 ## Open items
 
-- **CV is behind the site:** `cv/cv.html` doesn't list SK Express Desk or San Teodoro TODA Express.
-- **Buceo Anilao has no repo link.** Add `repo` if the code is public.
-- **SK Express Desk text needs a check:** it was written from the live site, not from the project's documentation.
-- **Unused image:** nothing references `public/projects/closetx-admin.webp`, so it can be deleted.
+- **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
+
+## Recent decisions (2026-12-12)
+
+- **CV stays as is.** SK Express Desk and San Teodoro TODA Express are deliberately not on `cv/cv.html`: the CV
+  already fills 2 A4 pages, and adding them made it 3. Revisit only if something else on the CV is cut.
+- **SK Express Desk text verified** against its README and code. The vault highlight now mentions uploading your own
+  PDF forms and placing fields, and the stack lists Dexie and pdf.js.
+- **Removed** the unused `public/projects/closetx-admin.webp`.
