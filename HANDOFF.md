@@ -1,0 +1,57 @@
+# Handoff: billyammm-portfolio
+
+_Last updated: 2026-12-12, at commit `f7da328`._
+
+## Current state
+
+The site is live and up to date with `main`. The build and lint both pass, and no work is half-finished.
+
+| | |
+| --- | --- |
+| Live site | https://billyammm-portfolio.vercel.app |
+| Repo | https://github.com/Billyammm/billyammm-portfolio |
+| Vercel project | `billyammm-portfolio` |
+| Stack | Next.js 16, React 19, Tailwind CSS 4, Framer Motion |
+
+**Pushing to `main` deploys to production.** There are no environment variables and no tests; check changes with `npm run lint` and `npm run build`.
+
+The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Vercel project with that name was deleted on 2026-12-12. If you run `vercel` in this folder, link it to `billyammm-portfolio` so the duplicate isn't created again.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Bio, skills, services, projects, certifications, links | `src/data/portfolio.ts` |
+| A page | `src/app/<page>/page.tsx`, which renders the matching file in `src/components/` |
+| Navbar, footer, preloader (shared by all pages) | `src/components/SiteShell.tsx` |
+| Project cards and their pop-up | `src/components/Projects.tsx`, `src/components/ProjectModal.tsx` |
+| CV | `cv/cv.html`, then re-export `public/cv.pdf` (command in `README.md`) |
+
+A new page also needs an entry in `src/app/sitemap.ts` and in the navbar links.
+
+Before writing Next.js code, read `AGENTS.md`: this version differs from older ones.
+
+## Add a project
+
+1. Save a landscape screenshot, about 1600px wide, as `public/projects/<slug>.webp`. Cards crop it from the top.
+2. Add an entry to `projects` in `src/data/portfolio.ts`. Cards appear in array order. `live`, `repo` and `apk` are optional, and each one adds an icon link.
+3. Run `npm run build`, then push to `main`.
+
+## Projects shown, in order
+
+| Project | Live | Repo |
+| --- | --- | --- |
+| ClosetX (capstone) | https://closetxapp.vercel.app | `Billyammm/ClosetX` |
+| SK Express Desk | https://sk-express-desk.vercel.app | `Billyammm/sk-express-desk` |
+| San Teodoro TODA Express | https://san-teodoro-toda.vercel.app | `Billyammm/san-teodoro-toda` |
+| JCCHUA & Associates (team) | https://architectrealtor.vercel.app | `Abacan01/archi` |
+| Buceo Anilao Resort | https://buceo-anilao-resort.vercel.app | Not linked |
+
+The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a new version is released.
+
+## Open items
+
+- **CV is behind the site:** `cv/cv.html` doesn't list SK Express Desk or San Teodoro TODA Express.
+- **Buceo Anilao has no repo link.** Add `repo` if the code is public.
+- **SK Express Desk text needs a check:** it was written from the live site, not from the project's documentation.
+- **Unused image:** nothing references `public/projects/closetx-admin.webp`, so it can be deleted.
