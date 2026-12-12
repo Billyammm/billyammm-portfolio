@@ -200,11 +200,11 @@ export const projects: Project[] = [
       "A front-desk app for the Sangguniang Kabataan of Brgy. San Teodoro, Mabini, Batangas. Staff issue certificates in three steps (choose the document, pick the resident, set the purpose and fee) with a live preview and auto-numbered control numbers, then print straight from the browser. Everything is stored locally in the browser, so the desk keeps working without internet.",
     highlights: [
       "3-step issuing flow for clearance, indigency, KK membership and notary endorsement",
-      "PDF template vault with live document preview and auto control numbers",
+      "PDF template vault: upload your own forms and click to place fields, with live preview and auto control numbers",
       "Residents & KK directory for repeat requests",
       "Works offline with a local vault, plus a daily log and USB backup",
     ],
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "PWA"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Dexie", "IndexedDB", "pdf-lib", "pdf.js", "PWA"],
     preview: "/projects/sk-express-desk.webp",
     live: "https://sk-express-desk.vercel.app",
     repo: "https://github.com/Billyammm/sk-express-desk",
