@@ -25,6 +25,7 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 - **DeckSync project card (2026-12-12):** entry in `src/data/portfolio.ts` and screenshot `public/projects/decksync.webp`. The card and pop-up were checked in Chrome at 375, 768, 1024 and 1440px, with no clipped text or sideways scrolling.
 
 - **Adaptability story (2026-12-13):** tagline in the hero (`identity.tagline`) and a "How I got here" timeline on the About page (`journey`). Lint and build pass; checked at 375 and 1440px.
+- **Phone sideways scroll fixed (2026-12-13):** the glow behind the hero portrait made the home page 399px wide on a 375px screen. `src/app/page.tsx` now clips it; checked at 320, 375, 768 and 1440px.
 
 ## Status & decisions
 
@@ -69,6 +70,5 @@ The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a n
 
 ## Next steps
 
-- **Home page scrolls sideways on phones:** at 375px the page is 399px wide, because the glow behind the portrait in `Hero.tsx` (`-inset-10`) sticks out.
 - **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
 - **Small layout flaw:** at 1024px wide, "Read More" on the ClosetX card wraps to two lines because that card has three link icons.

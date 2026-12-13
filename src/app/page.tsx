@@ -3,7 +3,8 @@ import { BuildBanner } from "@/components/KineticBanners";
 
 export default function Home() {
   return (
-    <main>
+    // the glow behind the hero portrait is wider than a phone screen
+    <main className="overflow-x-clip">
       <Hero />
       <BuildBanner />
     </main>
