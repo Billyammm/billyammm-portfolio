@@ -110,6 +110,9 @@ export default function Hero() {
             aka {identity.igns.join(" · ")}
           </span>
         </motion.div>
+        <motion.p {...rise(0.25)} className="mt-6 text-lg text-white/75 sm:text-xl">
+          {identity.tagline}
+        </motion.p>
         <motion.p
           {...rise(0.3)}
           className="mt-10 min-h-[2.6em] border-l-2 border-accent/60 pl-5 font-display text-xl text-white/80 sm:min-h-[1.4em] sm:text-2xl md:text-3xl"

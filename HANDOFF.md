@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-12, with the DeckSync project card._
+_Last updated: 2026-12-13, with the hero tagline and About timeline._
 
 ## Current state
 
@@ -24,8 +24,11 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
   PDF forms and placing fields, and the stack lists Dexie and pdf.js.
 - **DeckSync project card (2026-12-12):** entry in `src/data/portfolio.ts` and screenshot `public/projects/decksync.webp`. The card and pop-up were checked in Chrome at 375, 768, 1024 and 1440px, with no clipped text or sideways scrolling.
 
+- **Adaptability story (2026-12-13):** tagline in the hero (`identity.tagline`) and a "How I got here" timeline on the About page (`journey`). Lint and build pass; checked at 375 and 1440px.
+
 ## Status & decisions
 
+- **The story shows, it doesn't claim.** Every timeline entry comes from the CV, the project repos or Billy. Billy confirmed that DeckSync came from problems seen as boat crew. Keep new entries to real, checkable moments.
 - **DeckSync sits second,** after ClosetX and next to the other offline-first app. It uses the standard card, not a special featured one.
 - **DeckSync wording follows its own README.** The A4 manifest is "designed for" Coast Guard and tourism clearance. It is a draft, not an official form, and the app hasn't been tried on real tablets or a thermal printer. Don't strengthen these claims until that changes.
 - **CV stays as is.** SK Express Desk and San Teodoro TODA Express are deliberately not on `cv/cv.html`: the CV
@@ -35,7 +38,7 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 
 | To change | Edit |
 | --- | --- |
-| Bio, skills, services, projects, certifications, links | `src/data/portfolio.ts` |
+| Bio, tagline, timeline, skills, services, projects, certifications, links | `src/data/portfolio.ts` |
 | A page | `src/app/<page>/page.tsx`, which renders the matching file in `src/components/` |
 | Navbar, footer, preloader (shared by all pages) | `src/components/SiteShell.tsx` |
 | Project cards and their pop-up | `src/components/Projects.tsx`, `src/components/ProjectModal.tsx` |
@@ -66,5 +69,6 @@ The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a n
 
 ## Next steps
 
+- **Home page scrolls sideways on phones:** at 375px the page is 399px wide, because the glow behind the portrait in `Hero.tsx` (`-inset-10`) sticks out.
 - **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
 - **Small layout flaw:** at 1024px wide, "Read More" on the ClosetX card wraps to two lines because that card has three link icons.

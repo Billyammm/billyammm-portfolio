@@ -1,6 +1,6 @@
 "use client";
 
-import { about } from "@/data/portfolio";
+import { about, journey } from "@/data/portfolio";
 import { Reveal, SectionHeading } from "./ui";
 
 export default function About() {
@@ -19,6 +19,27 @@ export default function About() {
             </article>
           </Reveal>
         ))}
+      </div>
+
+      <div className="mt-28">
+        <SectionHeading eyebrow="My journey" title="How I got here" />
+        <ol className="mx-auto max-w-3xl space-y-5 border-l border-accent/30 pl-6 sm:pl-10">
+          {journey.map(({ when, title, body }) => (
+            <li key={title} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-6 top-8 size-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_16px_var(--glow)] sm:-left-10"
+              />
+              <Reveal>
+                <article className="liquid-glass rounded-[20px] p-6 sm:p-7">
+                  <p className="font-mono text-xs tracking-[0.15em] text-accent">{when}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-white/60">{body}</p>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

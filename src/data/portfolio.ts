@@ -30,6 +30,7 @@ import {
 export const identity = {
   name: "Billyammm",
   fullName: "Billy Joe V. Almiro",
+  tagline: "Plans change. I learn, adapt and still deliver.",
   credly: "https://www.credly.com/users/billy-joe-almiro",
   igns: ["fwydrice", "billyummy"],
   github: "https://github.com/Billyammm",
@@ -79,6 +80,42 @@ export const about: { bio: string; pillars: Pillar[] } = {
     },
   ],
 };
+
+export type Milestone = { when: string; title: string; body: string };
+
+/** The About page timeline, oldest first. */
+export const journey: Milestone[] = [
+  {
+    when: "2017 – Present",
+    title: "Started on the boats",
+    body: "I joined the boat crew at Seas Spring Resort while still in high school. At sea, plans change quickly, so I learned to stay calm, communicate and look after people first.",
+  },
+  {
+    when: "2022 – 2024",
+    title: "Kitchen, computers and college",
+    body: "I started my IT degree while working at Saltitude Dive & Beach Resort, as assistant chef and the person staff called when a computer broke.",
+  },
+  {
+    when: "2025 – 2026",
+    title: "Kept learning",
+    body: "I trained in cloud, security and Linux, then passed two AWS certification exams within six months.",
+  },
+  {
+    when: "Feb – May 2026",
+    title: "Changed course mid-project",
+    body: "As Project Lead during my internship, I saw our static site fall short of what the client needed. I led the team's move to a headless CMS. We delivered on schedule, and I finished with a 100% evaluation.",
+  },
+  {
+    when: "2026",
+    title: "Built, fixed, improved",
+    body: "My capstone, ClosetX, didn't come out perfect the first time. I kept fixing bugs, tightening security and releasing better versions.",
+  },
+  {
+    when: "Dec 2026",
+    title: "Back to the boats, with code",
+    body: "I built DeckSync, an offline boat and dive manifest, from problems I saw first-hand as crew.",
+  },
+];
 
 export type Skill = { name: string; icon: LucideIcon; color: string };
 
