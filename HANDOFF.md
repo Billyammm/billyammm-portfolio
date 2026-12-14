@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-13, with the hero tagline and About timeline._
+_Last updated: 2026-12-14, with the floating contact button._
 
 ## Current state
 
@@ -26,8 +26,13 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 
 - **Adaptability story (2026-12-13):** tagline in the hero (`identity.tagline`) and a "How I got here" timeline on the About page (`journey`). Lint and build pass; checked at 375 and 1440px.
 - **Phone sideways scroll fixed (2026-12-13):** the glow behind the hero portrait made the home page 399px wide on a 375px screen. `src/app/page.tsx` now clips it; checked at 320, 375, 768 and 1440px.
+- **Floating contact button (2026-12-14):** `src/components/ContactWidget.tsx`, bottom right on every page except Contact.
+  It opens a chat-style panel of contact links. The footer has extra space below it so the button never covers its icons.
+  Lint and build pass; checked at 320, 375 and 1280px, in both accent modes and with the keyboard.
 
 ## Status & decisions
+
+- **The contact button lists links only.** Billy chose this over a message form or live chat.
 
 - **The story shows, it doesn't claim.** Every timeline entry comes from the CV, the project repos or Billy. Billy confirmed that DeckSync came from problems seen as boat crew. Keep new entries to real, checkable moments.
 - **DeckSync sits second,** after ClosetX and next to the other offline-first app. It uses the standard card, not a special featured one.
@@ -43,6 +48,7 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 | A page | `src/app/<page>/page.tsx`, which renders the matching file in `src/components/` |
 | Navbar, footer, preloader (shared by all pages) | `src/components/SiteShell.tsx` |
 | Project cards and their pop-up | `src/components/Projects.tsx`, `src/components/ProjectModal.tsx` |
+| Contact links (hero, footer, Contact page, floating button) | `socials` in `src/components/ui.tsx` |
 | CV | `cv/cv.html`, then re-export `public/cv.pdf` (command in `README.md`) |
 
 A new page also needs an entry in `src/app/sitemap.ts` and in the navbar links.
@@ -70,5 +76,7 @@ The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a n
 
 ## Next steps
 
+- **Add Facebook and Instagram** to `socials` in `src/components/ui.tsx` once Billy sends the links. Recheck the hero,
+  footer and Contact page, which show the same list.
 - **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
 - **Small layout flaw:** at 1024px wide, "Read More" on the ClosetX card wraps to two lines because that card has three link icons.

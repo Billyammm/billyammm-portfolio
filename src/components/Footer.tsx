@@ -9,7 +9,7 @@ const builds = ["Web Platforms", "Flutter Mobile Apps", "UI/UX & Front-End", "Da
 
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-7xl px-6 pb-8 pt-12">
+    <footer className="mx-auto max-w-7xl px-6 pb-24 pt-12">
       <div className="liquid-glass glass-static p-6 sm:p-8">
         <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
           <div>
