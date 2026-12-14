@@ -26,6 +26,24 @@ export function DiscordIcon(props: IconProps) {
   );
 }
 
+export function FacebookIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+export function InstagramIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" {...props}>
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </svg>
+  );
+}
+
 /** Geometric "B" monogram inside a hexagon. `draw` animates the strokes in. */
 export function Monogram({ className = "", draw = false }: { className?: string; draw?: boolean }) {
   const stroke = (delay: number) =>
@@ -71,10 +89,12 @@ export type Social = {
 };
 
 export const socials: Social[] = [
-  { label: "Email", href: `mailto:${identity.email}`, handle: identity.email, icon: Mail },
+  { label: "Facebook", href: identity.facebook, handle: "billyamfriedrice", icon: FacebookIcon },
+  { label: "Instagram", href: identity.instagram, handle: "@billyammm", icon: InstagramIcon },
   { label: "Phone", href: `tel:${identity.phone.replace(/\s/g, "")}`, handle: identity.phone, icon: Phone },
-  { label: "GitHub", href: identity.github, handle: "@Billyammm", icon: GitHubIcon },
+  { label: "Email", href: `mailto:${identity.email}`, handle: identity.email, icon: Mail },
   { label: "Discord", copy: identity.discord, handle: identity.discord, icon: DiscordIcon },
+  { label: "GitHub", href: identity.github, handle: "@Billyammm", icon: GitHubIcon },
 ];
 
 /** Renders a social as a link, or as a copy button; `children` receives whether it was just copied. */

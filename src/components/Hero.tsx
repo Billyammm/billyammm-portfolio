@@ -124,12 +124,13 @@ export default function Hero() {
           </span>
         </motion.p>
 
-        <motion.ul {...rise(0.4)} className="mt-12 flex gap-3" aria-label="Social links">
+        <motion.ul {...rise(0.4)} className="mt-12 flex gap-2 sm:gap-3" aria-label="Social links">
           {socials.map((s) => (
-            <li key={s.label}>
+            // shrinks slightly on phones so all six stay on one row
+            <li key={s.label} className="max-w-12 flex-1">
               <SocialAction
                 social={s}
-                className="liquid-glass press grid size-12 place-items-center rounded-[16px] text-white/80 hover:text-accent"
+                className="liquid-glass press grid aspect-square w-full place-items-center rounded-[16px] text-white/80 hover:text-accent"
               >
                 {(copied) => (copied ? <Check className="size-5 text-accent" /> : <s.icon className="size-5" />)}
               </SocialAction>

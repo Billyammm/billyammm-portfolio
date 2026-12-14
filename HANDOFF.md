@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-15, with the depth-field background._
+_Last updated: 2026-12-15, with Facebook and Instagram links._
 
 ## Current state
 
@@ -35,6 +35,9 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
   shift with the cursor and scroll. `globals.css` adds page-wide light, film grain and the portrait glow, on a `#070709`
   base. The old vertical lines are gone. Lint and build pass; all pages checked at 375 and 1440px in both accent modes,
   plus reduced motion. Not tried on a real phone.
+- **Facebook and Instagram added (2026-12-15):** shown in the hero, footer, Contact page and floating button, in Billy's
+  order: Facebook, Instagram, phone, email, Discord, GitHub. Checked from 320 to 1440px.
+- **JCCHUA card (2026-12-15):** the card and pop-up now say Billy led the planning and was the main developer (Billy's wording).
 
 ## Status & decisions
 
@@ -87,7 +90,5 @@ The ClosetX card links to a specific APK release (v1.1.8). Update `apk` when a n
 
 ## Next steps
 
-- **Add Facebook and Instagram** to `socials` in `src/components/ui.tsx` once Billy sends the links. Recheck the hero,
-  footer and Contact page, which show the same list.
 - **Buceo Anilao has no repo link.** Its repo is private; add `repo` only if the code becomes public.
 - **Small layout flaw:** at 1024px wide, "Read More" on the ClosetX card wraps to two lines because that card has three link icons.

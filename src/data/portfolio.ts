@@ -33,6 +33,8 @@ export const identity = {
   tagline: "Plans change. I learn, adapt and still deliver.",
   credly: "https://www.credly.com/users/billy-joe-almiro",
   igns: ["fwydrice", "billyummy"],
+  facebook: "https://www.facebook.com/billyamfriedrice/about",
+  instagram: "https://www.instagram.com/billyammm/",
   github: "https://github.com/Billyammm",
   repo: "https://github.com/Billyammm/billyammm-portfolio",
   liveUrl: "https://billyammm-portfolio.vercel.app",
@@ -286,9 +288,9 @@ export const projects: Project[] = [
     title: "JCCHUA & Associates",
     kind: "Web / Team Project",
     filters: ["Web"],
-    summary: "Portfolio website for an architecture practice, built with a team as Project Lead during my internship.",
+    summary: "Portfolio website for an architecture practice, built with a team during my internship. As Project Lead, I led the planning and was the main developer.",
     description:
-      "A website for the sustainable residential and commercial architecture practice of Arch. Joseph C. Chua, built with a development team during my internship at Digiscribe Transcription Corp., where I served as Project Lead. It presents the firm's philosophy, a categorised project portfolio and a gallery, with an admin login for managing the site.",
+      "A website for the sustainable residential and commercial architecture practice of Arch. Joseph C. Chua, built with a development team during my internship at Digiscribe Transcription Corp. As Project Lead, I led the planning and was the main developer. The site presents the firm's philosophy, a categorised project portfolio and a gallery, with an admin login for managing the site.",
     highlights: [
       "Led the team and distributed tasks as Project Lead",
       "Residential and commercial project portfolio",

@@ -54,7 +54,7 @@ export default function Footer() {
           <p className="text-center font-mono text-[11px] tracking-[0.2em] text-white/45">
             DESIGNED &amp; BUILT BY BILLY JOE V. ALMIRO · BILLYAMMM // FWYDRICE
           </p>
-          <ul className="flex gap-2">
+          <ul className="grid grid-cols-3 gap-2 sm:flex">
             {socials.map((s) => (
               <li key={s.label}>
                 <SocialAction
