@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-14, with the floating contact button._
+_Last updated: 2026-12-14, with the reworded About timeline._
 
 ## Current state
 
@@ -29,9 +29,13 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 - **Floating contact button (2026-12-14):** `src/components/ContactWidget.tsx`, bottom right on every page except Contact.
   It opens a chat-style panel of contact links. The footer has extra space below it so the button never covers its icons.
   Lint and build pass; checked at 320, 375 and 1280px, in both accent modes and with the keyboard.
+- **About timeline reworded (2026-12-14):** the DeckSync entry is gone and the section is now "What I bring to projects".
+  Lint and build pass; checked at 375 and 1280px.
 
 ## Status & decisions
 
+- **The About timeline is general remarks, not stories.** Billy asked for what each experience taught that applies to
+  projects, such as seeing issues coming. Keep entries to one or two sentences.
 - **The contact button lists links only.** Billy chose this over a message form or live chat.
 
 - **The story shows, it doesn't claim.** Every timeline entry comes from the CV, the project repos or Billy. Billy confirmed that DeckSync came from problems seen as boat crew. Keep new entries to real, checkable moments.

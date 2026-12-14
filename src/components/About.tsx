@@ -22,7 +22,7 @@ export default function About() {
       </div>
 
       <div className="mt-28">
-        <SectionHeading eyebrow="My journey" title="How I got here" />
+        <SectionHeading eyebrow="My experience" title="What I bring to projects" />
         <ol className="mx-auto max-w-3xl space-y-5 border-l border-accent/30 pl-6 sm:pl-10">
           {journey.map(({ when, title, body }) => (
             <li key={title} className="relative">
