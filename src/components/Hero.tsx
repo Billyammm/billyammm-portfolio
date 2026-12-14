@@ -46,7 +46,7 @@ function AvatarArt() {
       <defs>
         <linearGradient id="av-bg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#14161f" />
-          <stop offset="1" stopColor="#06070a" />
+          <stop offset="1" stopColor="#070709" />
         </linearGradient>
         <radialGradient id="av-glow" cx="0.5" cy="0.42" r="0.5">
           <stop offset="0" style={{ stopColor: "var(--accent)", stopOpacity: 0.35 }} />
@@ -159,7 +159,7 @@ export default function Hero() {
         transition={{ duration: 1, delay: START + 0.25, ease }}
         className="relative mx-auto w-full max-w-[420px]"
       >
-        <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-glow opacity-50 blur-3xl" />
+        <div aria-hidden="true" className="portrait-halo" />
         <div className="liquid-glass p-2">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink">
             {identity.avatar ? (

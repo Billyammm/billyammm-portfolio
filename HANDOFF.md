@@ -1,6 +1,6 @@
 # Handoff: billyammm-portfolio
 
-_Last updated: 2026-12-14, with the five-step flow on the About page._
+_Last updated: 2026-12-15, with the depth-field background._
 
 ## Current state
 
@@ -31,9 +31,15 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
   Lint and build pass; checked at 320, 375 and 1280px, in both accent modes and with the keyboard.
 - **Five-step flow (2026-12-14):** the About timeline is now Watch, Assess, Absorb, Adapt, Deliver (`approach`), under
   "Five steps. Any situation." Lint and build pass; checked at 375 and 1280px, with equal card heights.
+- **Depth-field background (2026-12-15):** `src/components/Backdrop.tsx` draws dust and soft lights that
+  shift with the cursor and scroll. `globals.css` adds page-wide light, film grain and the portrait glow, on a `#070709`
+  base. The old vertical lines are gone. Lint and build pass; all pages checked at 375 and 1440px in both accent modes,
+  plus reduced motion. Not tried on a real phone.
 
 ## Status & decisions
 
+- **Billy chose the depth field** over eight other background samples (dots, drift, grid, softbox, rings, film, HUD, contours).
+- **Keep `body` without a background colour.** It used to cover the glows behind it, which is why the site looked flat black.
 - **The five steps describe how Billy works, not past roles.** No dates, jobs, certifications or projects in that section.
   Keep each card to a 2–4 word headline and two sentences of 20–25 words.
 - **The contact button lists links only.** Billy chose this over a message form or live chat.
@@ -50,6 +56,7 @@ The local folder and `package.json` are named `eportfolio-yumm`. A duplicate Ver
 | --- | --- |
 | Bio, tagline, five-step flow, skills, services, projects, certifications, links | `src/data/portfolio.ts` |
 | A page | `src/app/<page>/page.tsx`, which renders the matching file in `src/components/` |
+| Background dots and lights | `src/components/Backdrop.tsx`; glow and grain in `src/app/globals.css`; light colour is `--stage` |
 | Navbar, footer, preloader (shared by all pages) | `src/components/SiteShell.tsx` |
 | Project cards and their pop-up | `src/components/Projects.tsx`, `src/components/ProjectModal.tsx` |
 | Contact links (hero, footer, Contact page, floating button) | `socials` in `src/components/ui.tsx` |

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#06070A" };
+export const viewport: Viewport = { themeColor: "#070709" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
