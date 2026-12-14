@@ -1,6 +1,6 @@
 "use client";
 
-import { about, journey } from "@/data/portfolio";
+import { about, approach } from "@/data/portfolio";
 import { Reveal, SectionHeading } from "./ui";
 
 export default function About() {
@@ -22,17 +22,26 @@ export default function About() {
       </div>
 
       <div className="mt-28">
-        <SectionHeading eyebrow="My experience" title="What I bring to projects" />
-        <ol className="mx-auto max-w-3xl space-y-5 border-l border-accent/30 pl-6 sm:pl-10">
-          {journey.map(({ when, title, body }) => (
-            <li key={title} className="relative">
+        <SectionHeading
+          eyebrow="How I operate"
+          title="Five steps. Any situation."
+          sub="The same process, whatever the project, team or constraint."
+        />
+        <ol className="mx-auto grid max-w-3xl auto-rows-fr gap-5 pl-6 sm:pl-10">
+          {approach.map(({ label, title, body }) => (
+            <li key={label} className="group relative">
+              {/* runs from this dot to the next one: row height plus the gap */}
               <span
                 aria-hidden="true"
-                className="absolute -left-6 top-8 size-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_16px_var(--glow)] sm:-left-10"
+                className="absolute -left-6 top-9.5 h-[calc(100%+1.25rem)] w-px -translate-x-1/2 bg-accent/40 group-last:hidden sm:-left-10"
               />
-              <Reveal>
-                <article className="liquid-glass rounded-[20px] p-6 sm:p-7">
-                  <p className="font-mono text-xs tracking-[0.15em] text-accent">{when}</p>
+              <span
+                aria-hidden="true"
+                className="absolute -left-6 top-8 size-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_16px_var(--glow)] group-last:shadow-[0_0_24px_8px_var(--glow)] sm:-left-10"
+              />
+              <Reveal className="h-full">
+                <article className="liquid-glass h-full rounded-[20px] p-6 sm:p-7">
+                  <p className="font-mono text-xs tracking-[0.15em] text-accent">{label}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold">{title}</h3>
                   <p className="mt-2 leading-relaxed text-white/60">{body}</p>
                 </article>

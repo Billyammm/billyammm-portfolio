@@ -81,34 +81,34 @@ export const about: { bio: string; pillars: Pillar[] } = {
   ],
 };
 
-export type Milestone = { when: string; title: string; body: string };
+export type Step = { label: string; title: string; body: string };
 
-/** The About page timeline, oldest first. */
-export const journey: Milestone[] = [
+/** The About page process flow, in order. */
+export const approach: Step[] = [
   {
-    when: "2017 – Present",
-    title: "Expect the unexpected",
-    body: "Working as boat crew taught me that plans change quickly. In projects, I try to see issues coming and stay calm when they arrive.",
+    label: "01 · WATCH",
+    title: "Read the room",
+    body: "I spot friction, unspoken needs and small details others overlook before I touch anything. The real problem is rarely the first one mentioned.",
   },
   {
-    when: "2022 – 2024",
-    title: "Step in where needed",
-    body: "Balancing a resort kitchen, IT support and college taught me to set priorities and help beyond my own role.",
+    label: "02 · ASSESS",
+    title: "Know the limits",
+    body: "I break down how the people, the environment and the constraints really work. Then I know what to fix and what to protect.",
   },
   {
-    when: "2025 – 2026",
-    title: "Keep learning",
-    body: "Training in cloud, security and Linux, and passing two AWS certification exams, taught me to learn the basics well before building on them.",
+    label: "03 · ABSORB",
+    title: "Essentials first, fast",
+    body: "New tools, rules and context don't slow me down. I learn what matters most first, put it to use and fill gaps along the way.",
   },
   {
-    when: "Feb – May 2026",
-    title: "Adjust the plan early",
-    body: "Leading my internship team's move to a headless CMS taught me to speak up when something isn't working and change course in time to deliver.",
+    label: "04 · ADAPT",
+    title: "Move with change",
+    body: "When conditions change, my approach changes with them. I adjust in real time instead of forcing a plan that no longer fits.",
   },
   {
-    when: "2026",
-    title: "Improve with every version",
-    body: "My capstone needed fixes after its first version. It taught me to expect issues, solve them and keep making the work better.",
+    label: "05 · DELIVER",
+    title: "Make it count",
+    body: "Tight constraints and moving targets still end in clean, reliable work. I deliver outcomes that hold up and stand out.",
   },
 ];
 
